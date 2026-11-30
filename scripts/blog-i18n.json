@@ -2500,5 +2500,77 @@
       "title": "朝の起動直後に繰り返されたブルースクリーン、原因はスレッド生成コールバックの使われない呼び出しだった",
       "excerpt": "使ってもいない親プロセス ID を取得するために、スレッドが生成されるたびにカーネル呼び出しを三回ずつ行っていたコードが IRQL_NOT_LESS_OR_EQUAL のブルースクリーンにつながった。クラッシュダンプのシンボル解決済みスタックとドライバーのソースを突き合わせて原因を絞り込んだ過程を整理する。"
     }
+  },
+  "weekly-review-2026-w49": {
+    "en": {
+      "title": "Moving Per-Node-Group Status to Server-Side Aggregation and Unifying Org-Chart Membership, Pre-Aggregating the Company-Wide Load Report, and Removing an Agent Shutdown Crash and a Possible Driver BSOD — Weekly Review (2026-11-30)",
+      "excerpt": "Orange Labs weekly development log covering the move of per-node-group status to a server aggregation API built for 10,000 nodes and a shared function that unifies org-chart membership decisions that used to differ from screen to screen; switching the company-wide load report from live computation to a nightly pre-aggregation; removing an agent shutdown crash and a possible NULL write in the driver; and migrating the COM/RPC and TCP diagnostic tools."
+    },
+    "zh": {
+      "title": "节点组现况改为服务器端聚合并统一组织架构归属判定、全公司负载报告改为预聚合、消除代理终止崩溃与驱动蓝屏隐患 —— 周报（2026-11-30）",
+      "excerpt": "Orange Labs 周度开发记录：将节点组现况改为面向 1 万节点规模的服务器聚合 API，并用公共函数统一此前各界面不一致的组织架构归属判定；将全公司负载报告由实时计算改为每日凌晨预聚合；消除代理终止崩溃与驱动 NULL 写入隐患；以及迁移 COM/RPC·TCP 诊断工具。"
+    },
+    "zh-Hant": {
+      "title": "節點群組現況改為伺服器端彙總並統一組織圖歸屬判定、全公司負載報告改為預先彙總、消除代理程式結束當機與驅動程式藍屏隱患 —— 週報（2026-11-30）",
+      "excerpt": "Orange Labs 週度開發記錄：將節點群組現況改為面向 1 萬節點規模的伺服器彙總 API，並以共用函式統一此前各畫面不一致的組織圖歸屬判定；將全公司負載報告由即時計算改為每日凌晨預先彙總；消除代理程式結束當機與驅動程式 NULL 寫入隱患；以及移轉 COM/RPC·TCP 診斷工具。"
+    },
+    "ja": {
+      "title": "ノードグループ別状況のサーバー集計への移行と組織図所属判定の統一、全社負荷レポートの事前集計化、エージェント終了時クラッシュとドライバー BSOD の可能性の除去 — 週次レビュー（2026-11-30）",
+      "excerpt": "ノードグループ別状況を 1 万ノード規模に合わせたサーバー集計 API に移行し、画面ごとに分かれていた組織図の所属判定を共通関数に統一した作業、全社負荷レポートをリアルタイム計算から毎日未明の事前集計に変えた作業、エージェント終了時のクラッシュとドライバーの NULL 書き込みの可能性の除去、COM/RPC・TCP 診断ツールの移管を扱った Orange Labs の週次開発記録。"
+    }
+  },
+  "windows-service-stopped-report-order-crt-exit-race": {
+    "en": {
+      "title": "A Windows Service Shutdown Crash Caused by SERVICE_STOPPED Reporting Overlapping with Object Teardown",
+      "excerpt": "When a Windows service reports SERVICE_STOPPED and then tears down its objects, that teardown can overlap with CRT shutdown on the main thread and cause an access violation. We trace a case that left neither a log nor a dump — only an exception recorded in a status field — through the MSDN documentation and disassembly."
+    },
+    "zh": {
+      "title": "SERVICE_STOPPED 上报与对象销毁重叠导致的 Windows 服务终止崩溃",
+      "excerpt": "Windows 服务上报 SERVICE_STOPPED 后再清理对象，如果这一顺序与主线程的 CRT 终止重叠，就会发生访问冲突。本文借助 MSDN 文档与反汇编，追踪了一个既没留下日志也没留下转储、只在状态字段记下异常的案例。"
+    },
+    "zh-Hant": {
+      "title": "SERVICE_STOPPED 回報與物件解構重疊造成的 Windows 服務結束當機",
+      "excerpt": "Windows 服務回報 SERVICE_STOPPED 後再清理物件，若此順序與主執行緒的 CRT 結束重疊，就會發生存取違規。本文藉助 MSDN 文件與反組譯，追蹤了一個既沒留下記錄檔也沒留下傾印、只在狀態欄位記下例外的案例。"
+    },
+    "ja": {
+      "title": "SERVICE_STOPPED の報告とオブジェクト破棄が重なって起きた Windows サービス終了時のクラッシュ",
+      "excerpt": "Windows サービスが SERVICE_STOPPED を通知したあとにオブジェクトを片付ける順序が、メインスレッドの CRT 終了処理と重なるとアクセス違反が起きる。ログもダンプも残せず、状態フィールドにだけ例外が記録されていた事例を、MSDN のドキュメントと逆アセンブルで追跡した過程を整理する。"
+    }
+  },
+  "bcd-debug-setting-windows-update-boot-failure": {
+    "en": {
+      "title": "A Leftover BCD Debug Setting That Blocked Booting After a Windows Update",
+      "excerpt": "A BCD debugtype 1394 setting, used long ago for kernel debugging and then forgotten, blocked booting at the winload stage with 0xc000000d after a Windows 11 update (KB5132219). We walk through exposing the real cause hidden behind the automatic repair screen by turning off recoveryenabled, and a pattern for preventing recurrence."
+    },
+    "zh": {
+      "title": "一项残留的 BCD debug 设置在 Windows 更新后阻止了开机",
+      "excerpt": "很久以前用于内核调试的 BCD debugtype 1394 设置一直被搁置，在 Windows 11 更新（KB5132219）后于 winload 阶段以 0xc000000d 阻止了开机。本文梳理了通过关闭 recoveryenabled 揭开被自动修复界面遮住的真正原因的过程，以及防止复发的做法。"
+    },
+    "zh-Hant": {
+      "title": "一項殘留的 BCD debug 設定在 Windows 更新後阻止了開機",
+      "excerpt": "很久以前用於核心偵錯的 BCD debugtype 1394 設定一直被擱置，在 Windows 11 更新（KB5132219）後於 winload 階段以 0xc000000d 阻止了開機。本文梳理了透過關閉 recoveryenabled 揭開被自動修復畫面遮住的真正原因的過程，以及防止再次發生的做法。"
+    },
+    "ja": {
+      "title": "残っていた BCD の debug 設定が Windows Update 後の起動を妨げた事例",
+      "excerpt": "昔カーネルデバッグに使った BCD の debugtype 1394 設定が放置されたままになっており、Windows 11 の更新（KB5132219）後に winload 段階で 0xc000000d により起動できなくなった。自動修復画面に隠れていた本当の原因を recoveryenabled を無効にして明らかにした過程と、再発防止のパターンを整理する。"
+    }
+  },
+  "dixon-q-test-process-overuse-threshold": {
+    "en": {
+      "title": "Finding Resource-Hogging Processes Without a Fixed Threshold — Dixon's Q Test",
+      "excerpt": "To pick out processes that use a lot of resources, you have to decide from what percentage usage counts as 'overuse' — yet every such threshold was just an arbitrary number. We walk through using Dixon's Q test from analytical chemistry to identify overuse without a fixed threshold, and the results of validating it on real production data."
+    },
+    "zh": {
+      "title": "不依赖固定阈值找出过度占用的进程 —— Dixon's Q 检验",
+      "excerpt": "要找出大量占用资源的进程，就得先定下从多少百分比起算「过度占用」的门槛，但任何门槛都只是随意定的数字。本文梳理了借助分析化学中的 Dixon's Q 检验、无需固定门槛即可识别过度占用的过程，以及用实际运营数据验证的结果。"
+    },
+    "zh-Hant": {
+      "title": "不依賴固定閾值找出過度佔用的行程 —— Dixon's Q 檢定",
+      "excerpt": "要找出大量佔用資源的行程，就得先定下從多少百分比起算「過度佔用」的門檻，但任何門檻都只是隨意定的數字。本文梳理了藉助分析化學中的 Dixon's Q 檢定、無需固定門檻即可辨識過度佔用的過程，以及以實際營運資料驗證的結果。"
+    },
+    "ja": {
+      "title": "固定しきい値なしで過占有プロセスを見つける方法 — Dixon の Q 検定",
+      "excerpt": "リソースを多く使うプロセスを見分けるには、何%から「過占有」とするかのしきい値を決める必要がある。しかし、どんなしきい値も恣意的に決めた数字にすぎなかった。分析化学で使われる Dixon の Q 検定を用いて固定しきい値なしで過占有を見分けた過程と、実際の運用データで検証した結果を整理する。"
+    }
   }
 }
