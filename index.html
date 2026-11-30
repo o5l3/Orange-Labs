@@ -7,6 +7,43 @@
     <meta name="theme-color" content="#f97316" />
 
     <!--
+      첫 화면 깜빡임 방지. React보다 먼저, 첫 페인트 전에 실행돼야 하므로
+      번들이 아닌 인라인으로 둔다. data-seo-static을 붙이면 main.tsx가
+      걷어내므로 붙이지 않는다.
+
+      1) 테마: 저장된 테마를 <html data-theme>에 바로 반영한다. 원래는
+         ThemeProvider가 React 마운트 뒤에 넣었기 때문에, 라이트 테마
+         사용자도 그 전까지 CSS 기본값(다크)으로 검은 화면이 먼저 보였다.
+         기본값과 저장 키는 src/theme/ThemeContext.tsx 와 같아야 한다.
+
+      2) 크롤러용 본문: #root 안의 [data-seo-fallback]은 JS를 실행하지 않는
+         크롤러가 읽으라고 scripts/generate-seo.mjs 가 넣는 사전 렌더링
+         본문이다. React가 마운트되면 #root가 통째로 교체돼 사라지지만,
+         그 전까지 잠깐 화면에 그대로 비쳤다. JS가 도는 브라우저에서만
+         'js' 클래스를 달아 숨기므로, JS를 실행하지 않는 크롤러와
+         JS를 끈 사용자에게는 그대로 보인다.
+    -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.className += ' js';
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme !== 'light' && theme !== 'dark') theme = 'dark';
+          root.setAttribute('data-theme', theme);
+          root.style.colorScheme = theme;
+        } catch (e) {
+          // 저장소 접근이 막힌 환경 — CSS 기본값(다크)으로 둔다
+        }
+      })();
+    </script>
+    <style>
+      .js [data-seo-fallback] {
+        display: none;
+      }
+    </style>
+
+    <!--
       검색엔진 소유권 확인 태그.
       seo:start ~ seo:end 밖에 두어야 경로별 사전 렌더링 후에도 남는다.
       data-seo-static을 붙이면 main.tsx가 런타임에 걷어내므로 붙이면 안 된다.
