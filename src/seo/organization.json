@@ -9,6 +9,18 @@
     "logo": "{{SITE_URL}}/images/orangelabs_mark_logo.png",
     "email": "contact@orangesys.co.kr",
     "foundingDate": "2023-11",
+    "_taxIDComment": "사업자등록번호. footer(src/i18n/locales/ko.json footer.bizNo)에 이미 공개된 값과 같다. 같은 이름의 법인이 여럿이라 이 번호가 엔티티를 유일하게 특정한다. 혁신의숲에는 772-88-01489로 잘못 등재돼 있다.",
+    "taxID": "506-87-03035",
+    "founder": {
+      "@type": "Person",
+      "name": "김범진"
+    },
+    "_parentComment": "본사. footer가 orangesys.co.kr로 연결하고 본사 사이트도 이쪽으로 연결한다(OR-2462). 두 법인 관계를 구조화 데이터로도 신고한다.",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "오렌지시스㈜",
+      "url": "https://www.orangesys.co.kr"
+    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "센텀중앙로 97, A동 2801호 (재송동, 센텀스카이비즈)",
