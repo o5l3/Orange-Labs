@@ -30,14 +30,6 @@
 
   --header-bg: rgba(13, 13, 16, 0.75);
   --header-border: rgba(255, 255, 255, 0.07);
-
-  --partner-card-bg: #1a1a1f;
-  --partner-card-bg-hover: #232329;
-  --partner-card-border: #2a2a33;
-  --partner-card-label: #9ca3af;
-  --partner-card-label-hover: #f1f1f3;
-  --partner-logo-filter: brightness(0) invert(1) opacity(0.8);
-  --partners-page-logo-filter: brightness(0) invert(1) opacity(0.4);
 }
 
 :root[data-theme='light'] {
@@ -66,15 +58,6 @@
 
   --header-bg: rgba(255, 255, 255, 0.78);
   --header-border: rgba(0, 0, 0, 0.08);
-
-  --partner-card-bg: #ffffff;
-  --partner-card-bg-hover: #fff7ed;
-  --partner-card-border: #e4e4e7;
-  --partner-card-label: #52525b;
-  --partner-card-label-hover: #18181b;
-  /* 라이트 모드: 필터 제거하고 원본 컬러 로고 그대로 노출 */
-  --partner-logo-filter: none;
-  --partners-page-logo-filter: none;
 }
 
 html {

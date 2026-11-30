@@ -187,8 +187,7 @@ export default function About() {
     { date: '2025.07', title: t('about.tl8_title'), desc: t('about.tl8_desc') },
     { date: '2025.09', title: t('about.tl9_title'), desc: t('about.tl9_desc') },
     { date: '2025.10', title: t('about.tl10_title'), desc: t('about.tl10_desc') },
-    { date: '2025.12', title: t('about.tl11_title'), desc: t('about.tl11_desc') },
-    { date: '2026.01', title: t('about.tl12_title'), desc: t('about.tl12_desc') },
+    { date: '2026', title: t('about.tl12_title'), desc: t('about.tl12_desc') },
   ];
 
   return (

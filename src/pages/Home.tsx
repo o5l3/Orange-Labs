@@ -3,94 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import CircuitBackground from '../components/CircuitBackground';
 
-// Individual logo card
-function LogoCard({ name, logo }: { name: string; logo: string }) {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: '8px',
-        padding: '16px 20px',
-        height: '104px',
-        borderRadius: '12px',
-        backgroundColor: 'var(--partner-card-bg)',
-        border: '1px solid var(--partner-card-border)',
-        transition: 'border-color 0.2s, background-color 0.2s',
-      }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(249,115,22,0.5)';
-        (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--partner-card-bg-hover)';
-        const img = e.currentTarget.querySelector('img') as HTMLImageElement | null;
-        if (img) img.style.filter = 'none';
-        const label = e.currentTarget.querySelector('span') as HTMLElement | null;
-        if (label) label.style.color = 'var(--partner-card-label-hover)';
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.borderColor = 'var(--partner-card-border)';
-        (e.currentTarget as HTMLElement).style.backgroundColor = 'var(--partner-card-bg)';
-        const img = e.currentTarget.querySelector('img') as HTMLImageElement | null;
-        if (img) img.style.filter = 'var(--partner-logo-filter)';
-        const label = e.currentTarget.querySelector('span') as HTMLElement | null;
-        if (label) label.style.color = 'var(--partner-card-label)';
-      }}
-    >
-      <img
-        src={logo}
-        alt={name}
-        style={{
-          maxHeight: '40px',
-          maxWidth: '140px',
-          width: 'auto',
-          height: 'auto',
-          objectFit: 'contain',
-          filter: 'var(--partner-logo-filter)',
-          transition: 'filter 0.2s',
-        }}
-        onError={(e) => {
-          (e.currentTarget as HTMLImageElement).style.display = 'none';
-        }}
-      />
-      <span
-        style={{
-          color: 'var(--partner-card-label)',
-          fontSize: '11px',
-          fontWeight: 500,
-          whiteSpace: 'nowrap',
-          letterSpacing: '0.03em',
-          lineHeight: 1,
-          transition: 'color 0.2s',
-        }}
-      >
-        {name}
-      </span>
-    </div>
-  );
-}
-
-// 11 placeholder partner logos — replace src values with actual logo images later
-const partners = [
-  { name: '한일네트웍스', logo: '/images/partners/hanil_logo.png' },
-  { name: '한일시멘트', logo: '/images/partners/hanil_logo.png' },
-  { name: '효성ITX', logo: '/images/partners/hyosung_itx_logo.png' },
-  {
-    name: '국립순천대학교',
-    logo: '/images/partners/sunchon_national_university_logo.png',
-  },
-  {
-    name: '부천도시공사',
-    logo: '/images/partners/bucheon_environment_logo.png',
-  },
-  { name: 'U BASE', logo: '/images/partners/ubase_logo.png' },
-  { name: 'SUN AT FOOD', logo: '/images/partners/sun_at_food_logo.png' },
-  { name: '교보생명', logo: '/images/partners/kyobo_life_logo.png' },
-  { name: '현대해상', logo: '/images/partners/hyundai_fire_logo.png' },
-  { name: '크라운해태', logo: '/images/partners/crown_haetae_logo.png' },
-  { name: '유솔정보통신', logo: '/images/partners/yousol_logo.png' },
-];
-
 export default function Home() {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -515,19 +427,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Partners Section — 정적 그리드 */}
+      {/* 인증 배지 */}
       <section
-        className="py-20 px-4 sm:px-6"
+        className="py-12 px-4 sm:px-6"
         style={{
           background:
             'linear-gradient(to bottom, var(--bg) 0%, var(--bg) 85%, var(--bg-deep) 100%)',
-          cursor: 'pointer',
         }}
-        onClick={() => navigate('/company/partners')}
       >
         <div className="max-w-6xl mx-auto reveal">
           <div
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs mb-8"
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs"
             style={{ color: 'var(--fg-muted)' }}
           >
             <span>{t('home.badges_gs')}</span>
@@ -535,18 +445,6 @@ export default function Home() {
             <span>{t('home.badges_tips')}</span>
             <span aria-hidden="true">·</span>
             <span>{t('home.badges_g2b')}</span>
-          </div>
-          <h2
-            className="text-center text-2xl sm:text-3xl font-bold mb-12"
-            style={{ color: 'var(--fg)' }}
-          >
-            {t('home.partners_title')}
-          </h2>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {partners.map((p) => (
-              <LogoCard key={p.name} name={p.name} logo={p.logo} />
-            ))}
           </div>
         </div>
       </section>

@@ -1,83 +1,5 @@
 import { useTranslation } from 'react-i18next';
 
-const partners = [
-  { name: '한일네트웍스', logo: '/images/partners/hanil_logo.png' },
-  { name: '한일시멘트', logo: '/images/partners/hanil_logo.png' },
-  { name: '효성ITX', logo: '/images/partners/hyosung_itx_logo.png' },
-  { name: '크라운해태', logo: '/images/partners/crown_haetae_logo.png' },
-  { name: 'U BASE', logo: '/images/partners/ubase_logo.png' },
-  { name: 'SUN AT FOOD', logo: '/images/partners/sun_at_food_logo.png' },
-  { name: '교보생명', logo: '/images/partners/kyobo_life_logo.png' },
-  { name: '현대해상', logo: '/images/partners/hyundai_fire_logo.png' },
-  {
-    name: '부천도시공사',
-    logo: '/images/partners/bucheon_environment_logo.png',
-  },
-  {
-    name: '국립순천대학교',
-    logo: '/images/partners/sunchon_national_university_logo.png',
-  },
-  { name: '유솔정보통신', logo: '/images/partners/yousol_logo.png' },
-];
-
-function PartnerCard({ name, logo }: { name: string; logo: string }) {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: '14px',
-        padding: '32px 24px',
-        borderRadius: '16px',
-        backgroundColor: 'var(--surface)',
-        border: '1px solid var(--border)',
-        transition: 'border-color 0.2s',
-        cursor: 'default',
-      }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(249,115,22,0.4)';
-        const img = e.currentTarget.querySelector('img') as HTMLImageElement | null;
-        if (img) img.style.filter = 'none';
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.borderColor = 'var(--border)';
-        const img = e.currentTarget.querySelector('img') as HTMLImageElement | null;
-        if (img) img.style.filter = 'var(--partners-page-logo-filter)';
-      }}
-    >
-      <img
-        src={logo}
-        alt={name}
-        style={{
-          maxHeight: '52px',
-          maxWidth: '140px',
-          width: 'auto',
-          height: 'auto',
-          objectFit: 'contain',
-          filter: 'var(--partners-page-logo-filter)',
-          transition: 'filter 0.2s',
-        }}
-        onError={(e) => {
-          (e.currentTarget as HTMLImageElement).style.display = 'none';
-        }}
-      />
-      <span
-        style={{
-          color: 'var(--fg-dim)',
-          fontSize: '12px',
-          fontWeight: 500,
-          letterSpacing: '0.03em',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        {name}
-      </span>
-    </div>
-  );
-}
-
 export default function Partners() {
   const { t } = useTranslation();
 
@@ -116,17 +38,6 @@ export default function Partners() {
           <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--fg-muted)', lineHeight: '1.7' }}>
             {t('partners.desc')}
           </p>
-        </div>
-      </section>
-
-      {/* Partners Grid */}
-      <section className="py-20 px-4 sm:px-6" style={{ backgroundColor: 'var(--bg)' }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {partners.map((p) => (
-              <PartnerCard key={p.name} name={p.name} logo={p.logo} />
-            ))}
-          </div>
         </div>
       </section>
 
