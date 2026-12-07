@@ -2572,5 +2572,77 @@
       "title": "固定しきい値なしで過占有プロセスを見つける方法 — Dixon の Q 検定",
       "excerpt": "リソースを多く使うプロセスを見分けるには、何%から「過占有」とするかのしきい値を決める必要がある。しかし、どんなしきい値も恣意的に決めた数字にすぎなかった。分析化学で使われる Dixon の Q 検定を用いて固定しきい値なしで過占有を見分けた過程と、実際の運用データで検証した結果を整理する。"
     }
+  },
+  "32bit-dump-sign-extended-address-gapbytes": {
+    "en": {
+      "title": "Addresses Above 2 GB in 32-bit Crash Dumps Were Sign-Extended and the Analyzer Could Not Read Them",
+      "excerpt": "In memory dumps of 32-bit processes, addresses at or above 2 GB are stored as sign-extended values such as 0xFFFFFFFF80000000. The analyzer used them in calculations as-is, so its memory-space analysis overflowed the int64 range and even saving the result to the server failed. This post walks through the case."
+    },
+    "zh": {
+      "title": "32 位崩溃转储中超过 2GB 的地址被符号扩展，导致分析器无法读取",
+      "excerpt": "在 32 位进程的内存转储中，2GB 及以上的地址会以 0xFFFFFFFF80000000 这样的符号扩展值保存。分析器直接将其用于计算，使内存空间分析结果超出 int64 范围，连保存到服务器也失败了。本文梳理这一案例。"
+    },
+    "zh-Hant": {
+      "title": "32 位元當機傾印中超過 2GB 的位址被符號延伸，導致分析器無法讀取",
+      "excerpt": "在 32 位元行程的記憶體傾印中，2GB 以上的位址會以 0xFFFFFFFF80000000 這類符號延伸的值儲存。分析器直接將其用於計算，使記憶體空間分析結果超出 int64 範圍，連儲存到伺服器也失敗了。本文梳理這個案例。"
+    },
+    "ja": {
+      "title": "32 ビットのクラッシュダンプで 2GB を超えるアドレスが符号拡張され、解析器が読めなかった問題",
+      "excerpt": "32 ビットプロセスのメモリダンプでは、2GB 以上のアドレスが 0xFFFFFFFF80000000 のような符号拡張された値で保存される。解析器がそれをそのまま計算に使ったため、メモリ空間の解析結果が int64 の範囲を超え、サーバーへの保存まで失敗していた事例を整理する。"
+    }
+  },
+  "weekly-review-2026-w50": {
+    "en": {
+      "title": "Completing the Move of the Company-Wide Load Report to Pre-Aggregation, Finishing the Per-Node-Group Status Server API, and Fixing MQTT Reconnection in Manager's New Window and DB Contention from Repeated Crashes — Weekly Review (2026-12-07)",
+      "excerpt": "Orange Labs weekly development log covering the completion of the company-wide load report as a nightly pre-aggregation, with working-hours views, change-history timing analysis and days of overuse added; finishing the per-node-group status server API at the 10,000-node scale; fixing MQTT reconnection in Manager's node-detail window and DB contention caused by repeated crashes; and cleaning up virtual group management defects."
+    },
+    "zh": {
+      "title": "全公司负载报告完成预聚合改造、节点组现况服务器 API 收尾、管理器新窗口 MQTT 重连与重复崩溃导致的数据库占用问题解决 —— 周报（2026-12-07）",
+      "excerpt": "Orange Labs 周度开发记录：将全公司负载报告完善为每日凌晨预聚合的结构，并新增工作时段视图、变更记录时间点分析与过度占用天数；完成面向 1 万节点规模的节点组现况服务器 API；解决管理器节点详情新窗口的 MQTT 重连缺陷与重复崩溃导致的数据库占用；以及整理虚拟组管理缺陷。"
+    },
+    "zh-Hant": {
+      "title": "全公司負載報告完成預先彙總改造、節點群組現況伺服器 API 收尾、管理員新視窗 MQTT 重新連線與重複當機造成的資料庫佔用問題解決 —— 週報（2026-12-07）",
+      "excerpt": "Orange Labs 週度開發記錄：將全公司負載報告完善為每日凌晨預先彙總的結構，並新增工作時段檢視、變更記錄時間點分析與過度佔用天數；完成面向 1 萬節點規模的節點群組現況伺服器 API；解決管理員節點詳細資料新視窗的 MQTT 重新連線缺陷與重複當機造成的資料庫佔用；以及整理虛擬群組管理缺陷。"
+    },
+    "ja": {
+      "title": "全社負荷レポートの事前集計化の完成とノードグループ別状況サーバー API の仕上げ、マネージャー新ウィンドウの MQTT 再接続と繰り返しクラッシュによる DB 占有の解消 — 週次レビュー（2026-12-07）",
+      "excerpt": "全社負荷レポートを毎日未明の事前集計構造として完成させ、勤務時間の表示・変更履歴の時点分析・過占有日数を加えた作業、1 万ノード規模のノードグループ別状況サーバー API の仕上げ、マネージャーのノード詳細新ウィンドウにおける MQTT 再接続の不具合と繰り返しクラッシュによる DB 占有の解消、仮想グループ管理の不具合整理を扱った Orange Labs の週次開発記録。"
+    }
+  },
+  "monthly-review-202611": {
+    "en": {
+      "title": "Redesigning the Issue Widget Around Rules and Eliminating Receive Delays by Splitting the Kernel Event Queue (Monthly Review 2026-12-01)",
+      "excerpt": "A review, compiled from GitHub commits and Jira records, of changing the issue widget so that rules decide its wording and aggregation, eliminating receive delays by splitting the ofilterctrl kernel event queue, switching the process trend and comparison screens, and adding a new node comparison analysis page."
+    },
+    "zh": {
+      "title": "以规则为基础重新设计问题小组件，并拆分内核事件队列以消除接收延迟（月报 2026-12-01）",
+      "excerpt": "根据 GitHub 提交与 Jira 记录，整理了将问题小组件的文案与统计改由规则决定、拆分 ofilterctrl 内核事件队列以消除接收延迟、切换进程趋势与对比界面，以及新设节点对比分析页面等工作。"
+    },
+    "zh-Hant": {
+      "title": "以規則為基礎重新設計問題小工具，並拆分核心事件佇列以消除接收延遲（月報 2026-12-01）",
+      "excerpt": "根據 GitHub 提交與 Jira 記錄，整理了將問題小工具的文字與統計改由規則決定、拆分 ofilterctrl 核心事件佇列以消除接收延遲、切換行程趨勢與比較畫面，以及新設節點比較分析頁面等工作。"
+    },
+    "ja": {
+      "title": "ルールに基づく課題ウィジェットの再設計とカーネルイベントキューの分離による受信遅延の解消（月次レビュー 2026-12-01）",
+      "excerpt": "課題ウィジェットの文言と集計をルールが決めるようにした作業、ofilterctrl のカーネルイベントキューを分離して受信遅延をなくした作業、プロセスの推移・比較画面の切り替えとノード比較分析ページの新設を、GitHub のコミットと Jira の記録から整理しました。"
+    }
+  },
+  "sqlite-update-query-plan-repeated-crash-cpu": {
+    "en": {
+      "title": "Why Agent CPU Rose Every Day Once 10,000 Repeated Crashes Piled Up — A SQLite UPDATE Query Plan",
+      "excerpt": "On a PC where the same program crashed thousands of times a day, agent CPU climbed from 0.2% right after a restart to around 6% within five days. We found a SQLite UPDATE statement that went through a secondary index and held the DB connection for 19.8 seconds per call, switched it to a primary-key lookup, and limited automatic analysis of repeated crashes to once an hour."
+    },
+    "zh": {
+      "title": "重复崩溃累积到 1 万条后代理 CPU 逐日上升的原因 —— SQLite UPDATE 查询计划",
+      "excerpt": "在同一程序一天内异常终止数千次的 PC 上，代理 CPU 从重启后的 0.2% 在 5 天内升到 6% 左右。本文梳理了找出 SQLite UPDATE 语句经由辅助索引、每次调用占用数据库连接 19.8 秒的原因，将其改为主键查询，并把重复崩溃的自动分析频率限制为每小时一次的过程。"
+    },
+    "zh-Hant": {
+      "title": "重複當機累積到 1 萬筆後代理程式 CPU 逐日上升的原因 —— SQLite UPDATE 查詢計畫",
+      "excerpt": "在同一程式一天內異常結束數千次的 PC 上，代理程式 CPU 從重新啟動後的 0.2% 在 5 天內升到 6% 左右。本文梳理了找出 SQLite UPDATE 陳述式經由輔助索引、每次呼叫佔用資料庫連線 19.8 秒的原因，將其改為主鍵查詢，並把重複當機的自動分析頻率限制為每小時一次的過程。"
+    },
+    "ja": {
+      "title": "繰り返しクラッシュが 1 万件たまるとエージェントの CPU が日ごとに上がった原因 — SQLite の UPDATE クエリプラン",
+      "excerpt": "同じプログラムが 1 日に数千回異常終了する PC で、エージェントの CPU が再起動直後の 0.2% から 5 日で 6% 台まで上がった事例。SQLite の UPDATE 文が補助インデックスを使い、呼び出しごとに 19.8 秒ずつ DB 接続をつかんでいた原因を突き止めて主キー検索に変え、繰り返しクラッシュの自動解析頻度を 1 時間に 1 回に制限した過程を整理する。"
+    }
   }
 }
