@@ -3,6 +3,42 @@
     "language": "ko",
     "posts": [
       {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "32비트 크래시 덤프의 2GB 넘는 주소가 부호 확장돼 분석기가 못 읽은 문제",
+        "content": "32비트 프로세스의 메모리 덤프에서 2GB 이상 주소가 0xFFFFFFFF80000000 같은 부호 확장된 값으로 저장되는 것을 분석기가 그대로 계산에 써서, 메모리 공간 분석 결과가 int64 범위를 넘어 서버 저장까지 실패하던 사례를 정리한다.",
+        "readMinutes": "3",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/32bit-dump-sign-extended-address-gapbytes.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "전사 부하 보고서 사전 집계 전환 완성과 노드 그룹별 현황 서버 API 마무리, 매니저 새 창 MQTT 재연결과 반복 크래시 DB 점유 해소 — 주간 리뷰 (2026-12-07)",
+        "content": "전사 부하 보고서를 매일 새벽 사전 집계 구조로 완성해 근무 시간 보기·변경 기록 시점 분석·과점유 일수를 더한 작업, 1만 노드 규모 노드 그룹별 현황 서버 API 를 마무리한 작업, 매니저 노드 상세 새 창의 MQTT 재연결 결함과 반복 크래시로 인한 DB 점유 해소, 가상 그룹 관리 결함 정리를 다룬 Orange Labs 주간 개발 기록",
+        "readMinutes": "2",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/weekly-review-2026-w50.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "이슈 위젯 룰 기반 재설계와 커널 이벤트 큐 분리로 수신 지연 해소 (월간 리뷰 2026-12-01)",
+        "content": "이슈 위젯 문구·집계를 룰이 정하도록 바꾼 작업, ofilterctrl 커널 이벤트 큐 분리로 수신 지연을 없앤 작업, 프로세스 추세·비교 화면 전환과 노드 비교 분석 페이지 신설을 GitHub 커밋과 Jira 기록으로 정리했습니다.",
+        "readMinutes": "8",
+        "createdAt": "2026.12.01",
+        "md": "/tech_blog/md/monthly-review-202611.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "반복 크래시 1만 건이 쌓이자 에이전트 CPU가 날마다 오른 원인 — SQLite UPDATE 쿼리플랜",
+        "content": "같은 프로그램이 하루에도 수천 번 비정상 종료하는 PC에서 에이전트 CPU가 재시작 직후 0.2%에서 5일 만에 6%대로 올라간 사례. SQLite UPDATE 문이 보조 색인을 타며 매 호출 19.8초씩 DB 연결을 붙잡던 원인을 찾아 기본키 조회로 바꾸고, 반복 크래시 자동 분석 빈도를 1시간에 1회로 제한한 과정을 정리한다.",
+        "readMinutes": "4",
+        "createdAt": "2026.12.01",
+        "md": "/tech_blog/md/sqlite-update-query-plan-repeated-crash-cpu.md"
+      },
+      {
         "category": "Dev Log",
         "categoryColor": "#8b5cf6",
         "subject": "노드 그룹별 현황 서버 집계 전환과 조직도 소속 판정 통일, 전사 부하 보고서 사전 집계화와 에이전트 종료 크래시·드라이버 BSOD 가능성 제거 — 주간 리뷰 (2026-11-30)",
@@ -1294,6 +1330,42 @@
   {
     "language": "en",
     "posts": [
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "32비트 크래시 덤프의 2GB 넘는 주소가 부호 확장돼 분석기가 못 읽은 문제",
+        "content": "32비트 프로세스의 메모리 덤프에서 2GB 이상 주소가 0xFFFFFFFF80000000 같은 부호 확장된 값으로 저장되는 것을 분석기가 그대로 계산에 써서, 메모리 공간 분석 결과가 int64 범위를 넘어 서버 저장까지 실패하던 사례를 정리한다.",
+        "readMinutes": "3",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/32bit-dump-sign-extended-address-gapbytes.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "전사 부하 보고서 사전 집계 전환 완성과 노드 그룹별 현황 서버 API 마무리, 매니저 새 창 MQTT 재연결과 반복 크래시 DB 점유 해소 — 주간 리뷰 (2026-12-07)",
+        "content": "전사 부하 보고서를 매일 새벽 사전 집계 구조로 완성해 근무 시간 보기·변경 기록 시점 분석·과점유 일수를 더한 작업, 1만 노드 규모 노드 그룹별 현황 서버 API 를 마무리한 작업, 매니저 노드 상세 새 창의 MQTT 재연결 결함과 반복 크래시로 인한 DB 점유 해소, 가상 그룹 관리 결함 정리를 다룬 Orange Labs 주간 개발 기록",
+        "readMinutes": "2",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/weekly-review-2026-w50.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "이슈 위젯 룰 기반 재설계와 커널 이벤트 큐 분리로 수신 지연 해소 (월간 리뷰 2026-12-01)",
+        "content": "이슈 위젯 문구·집계를 룰이 정하도록 바꾼 작업, ofilterctrl 커널 이벤트 큐 분리로 수신 지연을 없앤 작업, 프로세스 추세·비교 화면 전환과 노드 비교 분석 페이지 신설을 GitHub 커밋과 Jira 기록으로 정리했습니다.",
+        "readMinutes": "8",
+        "createdAt": "2026.12.01",
+        "md": "/tech_blog/md/monthly-review-202611.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "반복 크래시 1만 건이 쌓이자 에이전트 CPU가 날마다 오른 원인 — SQLite UPDATE 쿼리플랜",
+        "content": "같은 프로그램이 하루에도 수천 번 비정상 종료하는 PC에서 에이전트 CPU가 재시작 직후 0.2%에서 5일 만에 6%대로 올라간 사례. SQLite UPDATE 문이 보조 색인을 타며 매 호출 19.8초씩 DB 연결을 붙잡던 원인을 찾아 기본키 조회로 바꾸고, 반복 크래시 자동 분석 빈도를 1시간에 1회로 제한한 과정을 정리한다.",
+        "readMinutes": "4",
+        "createdAt": "2026.12.01",
+        "md": "/tech_blog/md/sqlite-update-query-plan-repeated-crash-cpu.md"
+      },
       {
         "category": "Dev Log",
         "categoryColor": "#8b5cf6",
@@ -2587,6 +2659,42 @@
     "language": "zh",
     "posts": [
       {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "32비트 크래시 덤프의 2GB 넘는 주소가 부호 확장돼 분석기가 못 읽은 문제",
+        "content": "32비트 프로세스의 메모리 덤프에서 2GB 이상 주소가 0xFFFFFFFF80000000 같은 부호 확장된 값으로 저장되는 것을 분석기가 그대로 계산에 써서, 메모리 공간 분석 결과가 int64 범위를 넘어 서버 저장까지 실패하던 사례를 정리한다.",
+        "readMinutes": "3",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/32bit-dump-sign-extended-address-gapbytes.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "전사 부하 보고서 사전 집계 전환 완성과 노드 그룹별 현황 서버 API 마무리, 매니저 새 창 MQTT 재연결과 반복 크래시 DB 점유 해소 — 주간 리뷰 (2026-12-07)",
+        "content": "전사 부하 보고서를 매일 새벽 사전 집계 구조로 완성해 근무 시간 보기·변경 기록 시점 분석·과점유 일수를 더한 작업, 1만 노드 규모 노드 그룹별 현황 서버 API 를 마무리한 작업, 매니저 노드 상세 새 창의 MQTT 재연결 결함과 반복 크래시로 인한 DB 점유 해소, 가상 그룹 관리 결함 정리를 다룬 Orange Labs 주간 개발 기록",
+        "readMinutes": "2",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/weekly-review-2026-w50.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "이슈 위젯 룰 기반 재설계와 커널 이벤트 큐 분리로 수신 지연 해소 (월간 리뷰 2026-12-01)",
+        "content": "이슈 위젯 문구·집계를 룰이 정하도록 바꾼 작업, ofilterctrl 커널 이벤트 큐 분리로 수신 지연을 없앤 작업, 프로세스 추세·비교 화면 전환과 노드 비교 분석 페이지 신설을 GitHub 커밋과 Jira 기록으로 정리했습니다.",
+        "readMinutes": "8",
+        "createdAt": "2026.12.01",
+        "md": "/tech_blog/md/monthly-review-202611.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "반복 크래시 1만 건이 쌓이자 에이전트 CPU가 날마다 오른 원인 — SQLite UPDATE 쿼리플랜",
+        "content": "같은 프로그램이 하루에도 수천 번 비정상 종료하는 PC에서 에이전트 CPU가 재시작 직후 0.2%에서 5일 만에 6%대로 올라간 사례. SQLite UPDATE 문이 보조 색인을 타며 매 호출 19.8초씩 DB 연결을 붙잡던 원인을 찾아 기본키 조회로 바꾸고, 반복 크래시 자동 분석 빈도를 1시간에 1회로 제한한 과정을 정리한다.",
+        "readMinutes": "4",
+        "createdAt": "2026.12.01",
+        "md": "/tech_blog/md/sqlite-update-query-plan-repeated-crash-cpu.md"
+      },
+      {
         "category": "Dev Log",
         "categoryColor": "#8b5cf6",
         "subject": "节点组现况改为服务器端聚合并统一组织架构归属判定、全公司负载报告改为预聚合、消除代理终止崩溃与驱动蓝屏隐患 —— 周报（2026-11-30）",
@@ -3879,6 +3987,42 @@
     "language": "zh-Hant",
     "posts": [
       {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "32비트 크래시 덤프의 2GB 넘는 주소가 부호 확장돼 분석기가 못 읽은 문제",
+        "content": "32비트 프로세스의 메모리 덤프에서 2GB 이상 주소가 0xFFFFFFFF80000000 같은 부호 확장된 값으로 저장되는 것을 분석기가 그대로 계산에 써서, 메모리 공간 분석 결과가 int64 범위를 넘어 서버 저장까지 실패하던 사례를 정리한다.",
+        "readMinutes": "3",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/32bit-dump-sign-extended-address-gapbytes.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "전사 부하 보고서 사전 집계 전환 완성과 노드 그룹별 현황 서버 API 마무리, 매니저 새 창 MQTT 재연결과 반복 크래시 DB 점유 해소 — 주간 리뷰 (2026-12-07)",
+        "content": "전사 부하 보고서를 매일 새벽 사전 집계 구조로 완성해 근무 시간 보기·변경 기록 시점 분석·과점유 일수를 더한 작업, 1만 노드 규모 노드 그룹별 현황 서버 API 를 마무리한 작업, 매니저 노드 상세 새 창의 MQTT 재연결 결함과 반복 크래시로 인한 DB 점유 해소, 가상 그룹 관리 결함 정리를 다룬 Orange Labs 주간 개발 기록",
+        "readMinutes": "2",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/weekly-review-2026-w50.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "이슈 위젯 룰 기반 재설계와 커널 이벤트 큐 분리로 수신 지연 해소 (월간 리뷰 2026-12-01)",
+        "content": "이슈 위젯 문구·집계를 룰이 정하도록 바꾼 작업, ofilterctrl 커널 이벤트 큐 분리로 수신 지연을 없앤 작업, 프로세스 추세·비교 화면 전환과 노드 비교 분석 페이지 신설을 GitHub 커밋과 Jira 기록으로 정리했습니다.",
+        "readMinutes": "8",
+        "createdAt": "2026.12.01",
+        "md": "/tech_blog/md/monthly-review-202611.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "반복 크래시 1만 건이 쌓이자 에이전트 CPU가 날마다 오른 원인 — SQLite UPDATE 쿼리플랜",
+        "content": "같은 프로그램이 하루에도 수천 번 비정상 종료하는 PC에서 에이전트 CPU가 재시작 직후 0.2%에서 5일 만에 6%대로 올라간 사례. SQLite UPDATE 문이 보조 색인을 타며 매 호출 19.8초씩 DB 연결을 붙잡던 원인을 찾아 기본키 조회로 바꾸고, 반복 크래시 자동 분석 빈도를 1시간에 1회로 제한한 과정을 정리한다.",
+        "readMinutes": "4",
+        "createdAt": "2026.12.01",
+        "md": "/tech_blog/md/sqlite-update-query-plan-repeated-crash-cpu.md"
+      },
+      {
         "category": "Dev Log",
         "categoryColor": "#8b5cf6",
         "subject": "節點群組現況改為伺服器端彙總並統一組織圖歸屬判定、全公司負載報告改為預先彙總、消除代理程式結束當機與驅動程式藍屏隱患 —— 週報（2026-11-30）",
@@ -5170,6 +5314,42 @@
   {
     "language": "ja",
     "posts": [
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "32비트 크래시 덤프의 2GB 넘는 주소가 부호 확장돼 분석기가 못 읽은 문제",
+        "content": "32비트 프로세스의 메모리 덤프에서 2GB 이상 주소가 0xFFFFFFFF80000000 같은 부호 확장된 값으로 저장되는 것을 분석기가 그대로 계산에 써서, 메모리 공간 분석 결과가 int64 범위를 넘어 서버 저장까지 실패하던 사례를 정리한다.",
+        "readMinutes": "3",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/32bit-dump-sign-extended-address-gapbytes.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "전사 부하 보고서 사전 집계 전환 완성과 노드 그룹별 현황 서버 API 마무리, 매니저 새 창 MQTT 재연결과 반복 크래시 DB 점유 해소 — 주간 리뷰 (2026-12-07)",
+        "content": "전사 부하 보고서를 매일 새벽 사전 집계 구조로 완성해 근무 시간 보기·변경 기록 시점 분석·과점유 일수를 더한 작업, 1만 노드 규모 노드 그룹별 현황 서버 API 를 마무리한 작업, 매니저 노드 상세 새 창의 MQTT 재연결 결함과 반복 크래시로 인한 DB 점유 해소, 가상 그룹 관리 결함 정리를 다룬 Orange Labs 주간 개발 기록",
+        "readMinutes": "2",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/weekly-review-2026-w50.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "이슈 위젯 룰 기반 재설계와 커널 이벤트 큐 분리로 수신 지연 해소 (월간 리뷰 2026-12-01)",
+        "content": "이슈 위젯 문구·집계를 룰이 정하도록 바꾼 작업, ofilterctrl 커널 이벤트 큐 분리로 수신 지연을 없앤 작업, 프로세스 추세·비교 화면 전환과 노드 비교 분석 페이지 신설을 GitHub 커밋과 Jira 기록으로 정리했습니다.",
+        "readMinutes": "8",
+        "createdAt": "2026.12.01",
+        "md": "/tech_blog/md/monthly-review-202611.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "반복 크래시 1만 건이 쌓이자 에이전트 CPU가 날마다 오른 원인 — SQLite UPDATE 쿼리플랜",
+        "content": "같은 프로그램이 하루에도 수천 번 비정상 종료하는 PC에서 에이전트 CPU가 재시작 직후 0.2%에서 5일 만에 6%대로 올라간 사례. SQLite UPDATE 문이 보조 색인을 타며 매 호출 19.8초씩 DB 연결을 붙잡던 원인을 찾아 기본키 조회로 바꾸고, 반복 크래시 자동 분석 빈도를 1시간에 1회로 제한한 과정을 정리한다.",
+        "readMinutes": "4",
+        "createdAt": "2026.12.01",
+        "md": "/tech_blog/md/sqlite-update-query-plan-repeated-crash-cpu.md"
+      },
       {
         "category": "Dev Log",
         "categoryColor": "#8b5cf6",
