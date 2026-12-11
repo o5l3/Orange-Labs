@@ -1,5 +1,331 @@
 [
   {
+    "version": "1.6.242.1208",
+    "slug": "1.6.242.1208",
+    "date": "2026-12-08",
+    "pdf": "/release_notes/1.6.242.1208/release-notes.pdf",
+    "items": [
+      {
+        "key": "orgExcelImport",
+        "kind": "new"
+      },
+      {
+        "key": "loadSpecifiedHours",
+        "kind": "new"
+      },
+      {
+        "key": "loadReportHtml",
+        "kind": "new"
+      },
+      {
+        "key": "nodeListKeepFilters",
+        "kind": "improved"
+      },
+      {
+        "key": "anomalySmallChange",
+        "kind": "improved"
+      },
+      {
+        "key": "orgOrphanDept",
+        "kind": "improved"
+      },
+      {
+        "key": "agentEmptyEventCrash",
+        "kind": "improved"
+      },
+      {
+        "key": "agentCrashCpu",
+        "kind": "improved"
+      },
+      {
+        "key": "groupStatusInstallSpec",
+        "kind": "improved"
+      },
+      {
+        "key": "groupStatusCache",
+        "kind": "improved"
+      }
+    ],
+    "i18n": {
+      "ko": {
+        "excerpt": "이번 릴리즈에는 사용자 · PC 목록 엑셀로 조직도를 만드는 「엑셀로 가져오기」와, 업무 시간의 부하만 보는 부하 분석 「지정 구간」이 추가되었습니다. 부하 분석 보고서를 HTML 파일로도 저장할 수 있습니다. 에이전트가 Windows 이벤트 로그를 읽다가 비정상 종료하던 문제도 고쳤습니다. 에이전트 관련 변경은 각 PC의 에이전트가 1.6.242.1210을 받아야 적용됩니다.",
+        "items": {
+          "orgExcelImport": {
+            "title": "노드 › 분류 › 조직도 관리에서 엑셀 파일로 조직도를 만들고 노드에 사용자 연결",
+            "sub": "노드 › 분류",
+            "desc": "조직도를 수동으로 수정하는 대신, 회사가 가진 조직도 엑셀 파일로 조직도를 만들거나 고칩니다. 아직 에이전트가 없는 PC는 에이전트를 설치하면 기존 엑셀에 있는 조직도 규칙에 맞게 자동으로 연결됩니다."
+          },
+          "loadSpecifiedHours": {
+            "title": "모니터링 › 분석 › 부하 분석에서 지정한 업무 시간의 부하만 보기",
+            "sub": "모니터링 › 분석",
+            "desc": "관리자가 지정한 시간만 골라 부하 분석을 할 수 있습니다. 지정 시간은 회사 전체에 하나만 설정하며, 모든 관리자에게 같이 적용됩니다."
+          },
+          "loadReportHtml": {
+            "title": "모니터링 › 분석 › 부하 분석 보고서를 매니저 없이 열리는 HTML 파일로 저장",
+            "sub": "모니터링 › 분석",
+            "desc": "부하 분석 페이지나 부하 프로그램을 PDF 문서뿐만 아니라 HTML로도 저장할 수 있습니다."
+          },
+          "nodeListKeepFilters": {
+            "title": "노드 › 현황 › 노드 목록을 다시 열면 마지막에 보던 탭 · 그룹 · 검색 조건 그대로 표시",
+            "sub": "노드 › 현황",
+            "desc": "접속 상태 탭, 왼쪽에서 선택한 분류와 그룹, 검색어, 보기 방식이 그대로 유지됩니다. 검색어를 쉼표로 나눠 입력하면 그중 하나라도 맞는 노드를 모두 찾습니다(예: 「PC-01, PC-02」)."
+          },
+          "anomalySmallChange": {
+            "title": "노드 › 현황 › 이상동작 노드 탐지에서 평소 범위 안의 작은 변화로 비일상 표시되던 문제",
+            "sub": "노드 › 현황",
+            "desc": "평소 범위를 벗어난 상태가 이어질 때만 비일상으로 판정합니다. 메모리는 평소보다 15%, 디스크 읽기 · 쓰기 지연은 5ms, CPU · 디스크 큐 길이는 1 이상 달라져야 셉니다."
+          },
+          "orgOrphanDept": {
+            "title": "노드 › 분류 › 조직도 관리에서 상위 부서가 없는 부서가 저장할 때 사용자와 함께 지워지던 문제",
+            "sub": "노드 › 분류",
+            "desc": "상위 부서가 없는 부서를 맨 위 단계에 표시합니다. 저장해도 해당 부서와 소속 사용자가 남습니다. 알맞은 부서 아래로 끌어 옮기고 「저장」을 누르면 정리됩니다."
+          },
+          "agentEmptyEventCrash": {
+            "title": "Windows 이벤트 로그에 내용이 빈 오류 이벤트가 남으면 에이전트가 비정상 종료하던 문제",
+            "sub": "에이전트",
+            "desc": "내용이 빈 이벤트를 받아도 에이전트가 멈추지 않습니다. 따로 할 일은 없습니다."
+          },
+          "agentCrashCpu": {
+            "title": "같은 프로그램이 계속 비정상 종료하는 PC에서 에이전트 CPU 사용률이 날마다 오르던 문제",
+            "sub": "에이전트",
+            "desc": "같은 프로그램이 1시간 안에 다시 종료되면 덤프를 다시 분석하지 않고, 1시간이 지나면 다시 한 번 분석합니다. 크래시 수가 쌓여도 에이전트 CPU 사용률이 오르지 않습니다."
+          },
+          "groupStatusInstallSpec": {
+            "title": "노드 › 현황 › 노드 그룹별 현황에서 설치 프로그램 요구 사양을 걸면 표가 불러지지 않던 문제",
+            "sub": "노드 › 현황",
+            "desc": "조건에 걸리는 설치 이름이 많아도 표가 표시됩니다. 설치 프로그램을 요구 사양에 걸면 늘 충족하지 못한 것으로 표시되던 문제도 고쳤습니다."
+          },
+          "groupStatusCache": {
+            "title": "노드 › 현황 › 노드 그룹별 현황에서 칸을 누르거나 노드 상세를 열 때마다 기다리던 문제",
+            "sub": "노드 › 현황",
+            "desc": "서버가 한 번 읽은 자료를 1분 동안 다시 사용합니다. 같은 칸을 다시 누르거나 서랍을 열 때 응답이 빨라집니다."
+          }
+        }
+      },
+      "en": {
+        "excerpt": "This release adds Import from Excel, which builds the org chart from a user and PC list in Excel, and Specified hours in Load Analysis, which shows load only for working hours. Load Analysis reports can also be saved as HTML files. A problem where the agent terminated abnormally while reading the Windows event log has also been fixed. Agent-related changes take effect once the agent on each PC receives 1.6.242.1210.",
+        "items": {
+          "orgExcelImport": {
+            "title": "Build the org chart from an Excel file and link users to nodes in Nodes › Category › Organization Management",
+            "sub": "Nodes › Category",
+            "desc": "Instead of editing the org chart by hand, build or update it from the company's org chart Excel file. PCs that do not have an agent yet are linked automatically, following the org chart rules in the existing Excel file, once the agent is installed."
+          },
+          "loadSpecifiedHours": {
+            "title": "View load for the specified working hours only in Monitoring › Analysis › Load Analysis",
+            "sub": "Monitoring › Analysis",
+            "desc": "Administrators can run load analysis for only the hours they specify. The specified hours are set once for the whole company and apply to all administrators."
+          },
+          "loadReportHtml": {
+            "title": "Save Monitoring › Analysis › Load Analysis reports as HTML files that open without the manager",
+            "sub": "Monitoring › Analysis",
+            "desc": "The Load Analysis page and individual load programs can be saved as HTML as well as PDF documents."
+          },
+          "nodeListKeepFilters": {
+            "title": "Nodes › Status › Node list reopens with the last tab, group, and search conditions",
+            "sub": "Nodes › Status",
+            "desc": "The connection status tab, the category and group selected on the left, the search text, and the view mode are kept. Enter search terms separated by commas to find every node that matches any of them (e.g. 「PC-01, PC-02」)."
+          },
+          "anomalySmallChange": {
+            "title": "Small changes within the usual range shown as Non-routine in Nodes › Status › Abnormal Node Detection",
+            "sub": "Nodes › Status",
+            "desc": "A node is judged Non-routine only while it stays outside its usual range. A change is counted only when memory differs from usual by 15%, disk read/write latency by 5 ms, or CPU and disk queue length by 1 or more."
+          },
+          "orgOrphanDept": {
+            "title": "Departments without a parent department deleted along with their users on save in Nodes › Category › Organization Management",
+            "sub": "Nodes › Category",
+            "desc": "Departments without a parent department are shown at the top level. The department and its users remain after saving. Drag it under the right department and click 「Save」 to clean it up."
+          },
+          "agentEmptyEventCrash": {
+            "title": "Agent terminated abnormally when an error event with empty content was written to the Windows event log",
+            "sub": "Agent",
+            "desc": "The agent no longer stops when it receives an event with empty content. No action is needed."
+          },
+          "agentCrashCpu": {
+            "title": "Agent CPU usage rose day by day on PCs where the same program kept terminating abnormally",
+            "sub": "Agent",
+            "desc": "If the same program terminates again within an hour, its dump is not analyzed again; after an hour it is analyzed once more. Agent CPU usage no longer rises as crashes accumulate."
+          },
+          "groupStatusInstallSpec": {
+            "title": "Table failed to load when an installed program requirement was set in Nodes › Status › Node Group Status",
+            "sub": "Nodes › Status",
+            "desc": "The table is shown even when many installed program names match the condition. A problem where an installed program requirement was always shown as not met has also been fixed."
+          },
+          "groupStatusCache": {
+            "title": "Waiting every time a cell was clicked or node details were opened in Nodes › Status › Node Group Status",
+            "sub": "Nodes › Status",
+            "desc": "The server reuses data it has read for 1 minute. Clicking the same cell again or opening the drawer responds faster."
+          }
+        }
+      },
+      "ja": {
+        "excerpt": "今回のリリースでは、ユーザー · PC 一覧の Excel から組織図を作成する「Excel から取り込み」と、業務時間の負荷だけを確認する負荷分析の「指定区間」を追加しました。負荷分析レポートを HTML ファイルとしても保存できます。エージェントが Windows イベントログを読み込む際に異常終了していた問題も修正しました。エージェント関連の変更は、各 PC のエージェントが 1.6.242.1210 を受け取ると適用されます。",
+        "items": {
+          "orgExcelImport": {
+            "title": "ノード › 分類 › 組織図管理で Excel ファイルから組織図を作成し、ノードにユーザーを紐付け",
+            "sub": "ノード › 分類",
+            "desc": "組織図を手作業で修正する代わりに、会社が持つ組織図の Excel ファイルで組織図を作成または修正します。まだエージェントがない PC は、エージェントをインストールすると、既存の Excel にある組織図のルールに従って自動的に紐付けられます。"
+          },
+          "loadSpecifiedHours": {
+            "title": "モニタリング › 分析 › 負荷分析で指定した業務時間の負荷だけを確認",
+            "sub": "モニタリング › 分析",
+            "desc": "管理者が指定した時間だけを選んで負荷分析を行えます。指定時間は会社全体で 1 つだけ設定し、すべての管理者に同じく適用されます。"
+          },
+          "loadReportHtml": {
+            "title": "モニタリング › 分析 › 負荷分析レポートをマネージャーなしで開ける HTML ファイルとして保存",
+            "sub": "モニタリング › 分析",
+            "desc": "負荷分析ページや負荷プログラムを、PDF 文書だけでなく HTML でも保存できます。"
+          },
+          "nodeListKeepFilters": {
+            "title": "ノード › 現況 › ノード一覧を再度開くと、最後に見ていたタブ · グループ · 検索条件のまま表示",
+            "sub": "ノード › 現況",
+            "desc": "接続状態タブ、左で選択した分類とグループ、検索語、表示方式がそのまま維持されます。検索語をカンマで区切って入力すると、いずれかに一致するノードをすべて検索します(例:「PC-01, PC-02」)。"
+          },
+          "anomalySmallChange": {
+            "title": "ノード › 現況 › 異常動作ノード検知で、普段の範囲内の小さな変化が非日常と表示されていた問題",
+            "sub": "ノード › 現況",
+            "desc": "普段の範囲を外れた状態が続いたときだけ非日常と判定します。メモリは普段より 15%、ディスクの読み取り · 書き込み遅延は 5ms、CPU · ディスクのキュー長は 1 以上変化した場合に数えます。"
+          },
+          "orgOrphanDept": {
+            "title": "ノード › 分類 › 組織図管理で、上位部署のない部署が保存時にユーザーとともに削除されていた問題",
+            "sub": "ノード › 分類",
+            "desc": "上位部署のない部署を最上位の階層に表示します。保存しても、その部署と所属ユーザーは残ります。適切な部署の下へドラッグして移動し、「保存」を押すと整理されます。"
+          },
+          "agentEmptyEventCrash": {
+            "title": "Windows イベントログに内容が空のエラーイベントが記録されると、エージェントが異常終了していた問題",
+            "sub": "エージェント",
+            "desc": "内容が空のイベントを受け取っても、エージェントは停止しません。特に必要な操作はありません。"
+          },
+          "agentCrashCpu": {
+            "title": "同じプログラムが異常終了を繰り返す PC で、エージェントの CPU 使用率が日ごとに上がっていた問題",
+            "sub": "エージェント",
+            "desc": "同じプログラムが 1 時間以内に再び終了した場合はダンプを再分析せず、1 時間が経過すると再度 1 回分析します。クラッシュが蓄積しても、エージェントの CPU 使用率は上がりません。"
+          },
+          "groupStatusInstallSpec": {
+            "title": "ノード › 現況 › ノードグループ別現況で、インストールプログラムの要件を設定すると表が読み込まれなかった問題",
+            "sub": "ノード › 現況",
+            "desc": "条件に該当するインストール名が多くても表が表示されます。インストールプログラムを要件に設定すると、常に満たしていないと表示されていた問題も修正しました。"
+          },
+          "groupStatusCache": {
+            "title": "ノード › 現況 › ノードグループ別現況で、セルを押したりノード詳細を開いたりするたびに待たされていた問題",
+            "sub": "ノード › 現況",
+            "desc": "サーバーが一度読み込んだデータを 1 分間再利用します。同じセルを再度押したり、ドロワーを開いたりするときの応答が速くなります。"
+          }
+        }
+      },
+      "zh": {
+        "excerpt": "本次发布新增通过用户 · PC 列表 Excel 创建组织架构的「从 Excel 导入」，以及只查看工作时间负载的负载分析「指定区间」。负载分析报告也可以保存为 HTML 文件。还修复了代理在读取 Windows 事件日志时异常终止的问题。与代理相关的变更需要各 PC 的代理接收 1.6.242.1210 后才会生效。",
+        "items": {
+          "orgExcelImport": {
+            "title": "在 节点 › 分类 › 组织架构管理 中通过 Excel 文件创建组织架构并将用户关联到节点",
+            "sub": "节点 › 分类",
+            "desc": "无需手动修改组织架构，可以用公司已有的组织架构 Excel 文件创建或修改组织架构。尚未安装代理的 PC 在安装代理后，会按照现有 Excel 中的组织架构规则自动关联。"
+          },
+          "loadSpecifiedHours": {
+            "title": "在 监控 › 分析 › 负载分析 中只查看指定工作时间的负载",
+            "sub": "监控 › 分析",
+            "desc": "管理员可以只选择指定的时间进行负载分析。指定时间在全公司只设置一个，并同样适用于所有管理员。"
+          },
+          "loadReportHtml": {
+            "title": "将 监控 › 分析 › 负载分析 报告保存为无需管理端即可打开的 HTML 文件",
+            "sub": "监控 › 分析",
+            "desc": "负载分析页面或负载程序不仅可以保存为 PDF 文档，也可以保存为 HTML。"
+          },
+          "nodeListKeepFilters": {
+            "title": "重新打开 节点 › 现况 › 节点列表 时保持上次查看的标签 · 分组 · 搜索条件",
+            "sub": "节点 › 现况",
+            "desc": "连接状态标签、左侧选择的分类和分组、搜索词以及视图方式都会保留。用逗号分隔输入多个搜索词时，会查找与其中任意一个匹配的所有节点(例如「PC-01, PC-02」)。"
+          },
+          "anomalySmallChange": {
+            "title": "节点 › 现况 › 异常行为节点检测 中平时范围内的小变化被显示为非日常的问题",
+            "sub": "节点 › 现况",
+            "desc": "只有在持续超出平时范围时才判定为非日常。内存与平时相差 15%、磁盘读写延迟相差 5ms、CPU · 磁盘队列长度相差 1 以上时才会计入。"
+          },
+          "orgOrphanDept": {
+            "title": "节点 › 分类 › 组织架构管理 中没有上级部门的部门在保存时与用户一起被删除的问题",
+            "sub": "节点 › 分类",
+            "desc": "没有上级部门的部门会显示在最上层。保存后该部门及其所属用户仍会保留。将其拖到合适的部门下并点击「保存」即可整理。"
+          },
+          "agentEmptyEventCrash": {
+            "title": "Windows 事件日志中记录内容为空的错误事件时代理异常终止的问题",
+            "sub": "代理",
+            "desc": "即使收到内容为空的事件，代理也不会停止。无需进行任何操作。"
+          },
+          "agentCrashCpu": {
+            "title": "同一程序反复异常终止的 PC 上代理 CPU 使用率逐日上升的问题",
+            "sub": "代理",
+            "desc": "同一程序在 1 小时内再次终止时不会重新分析转储，超过 1 小时后会再分析一次。即使崩溃不断累积，代理 CPU 使用率也不会上升。"
+          },
+          "groupStatusInstallSpec": {
+            "title": "节点 › 现况 › 节点分组现况 中设置安装程序要求后表格无法加载的问题",
+            "sub": "节点 › 现况",
+            "desc": "即使符合条件的安装名称很多，表格也能显示。还修复了将安装程序设为要求时始终显示为未满足的问题。"
+          },
+          "groupStatusCache": {
+            "title": "节点 › 现况 › 节点分组现况 中每次点击单元格或打开节点详情时都要等待的问题",
+            "sub": "节点 › 现况",
+            "desc": "服务器会在 1 分钟内重复使用已读取的数据。再次点击同一单元格或打开抽屉时响应更快。"
+          }
+        }
+      },
+      "zh-Hant": {
+        "excerpt": "本次發布新增透過使用者 · PC 清單 Excel 建立組織圖的「從 Excel 匯入」，以及只查看工作時間負載的負載分析「指定區間」。負載分析報告也可以儲存為 HTML 檔案。也修正了代理程式在讀取 Windows 事件記錄時異常終止的問題。與代理程式相關的變更需要各 PC 的代理程式接收 1.6.242.1210 後才會生效。",
+        "items": {
+          "orgExcelImport": {
+            "title": "在 節點 › 分類 › 組織圖管理 中透過 Excel 檔案建立組織圖並將使用者連結到節點",
+            "sub": "節點 › 分類",
+            "desc": "不必手動修改組織圖，可以用公司既有的組織圖 Excel 檔案建立或修改組織圖。尚未安裝代理程式的 PC 在安裝代理程式後，會依照現有 Excel 中的組織圖規則自動連結。"
+          },
+          "loadSpecifiedHours": {
+            "title": "在 監控 › 分析 › 負載分析 中只查看指定工作時間的負載",
+            "sub": "監控 › 分析",
+            "desc": "管理員可以只選擇指定的時間進行負載分析。指定時間在全公司只設定一個，並同樣適用於所有管理員。"
+          },
+          "loadReportHtml": {
+            "title": "將 監控 › 分析 › 負載分析 報告儲存為不需管理端即可開啟的 HTML 檔案",
+            "sub": "監控 › 分析",
+            "desc": "負載分析頁面或負載程式不僅可以儲存為 PDF 文件，也可以儲存為 HTML。"
+          },
+          "nodeListKeepFilters": {
+            "title": "重新開啟 節點 › 現況 › 節點清單 時保留上次查看的分頁 · 群組 · 搜尋條件",
+            "sub": "節點 › 現況",
+            "desc": "連線狀態分頁、左側選擇的分類與群組、搜尋字詞以及檢視方式都會保留。以逗號分隔輸入多個搜尋字詞時，會找出符合其中任一個的所有節點(例如「PC-01, PC-02」)。"
+          },
+          "anomalySmallChange": {
+            "title": "節點 › 現況 › 異常行為節點偵測 中平時範圍內的小變化被顯示為非日常的問題",
+            "sub": "節點 › 現況",
+            "desc": "只有在持續超出平時範圍時才判定為非日常。記憶體與平時相差 15%、磁碟讀寫延遲相差 5ms、CPU · 磁碟佇列長度相差 1 以上時才會計入。"
+          },
+          "orgOrphanDept": {
+            "title": "節點 › 分類 › 組織圖管理 中沒有上級部門的部門在儲存時與使用者一起被刪除的問題",
+            "sub": "節點 › 分類",
+            "desc": "沒有上級部門的部門會顯示在最上層。儲存後該部門及其所屬使用者仍會保留。將其拖曳到合適的部門下並按下「儲存」即可整理。"
+          },
+          "agentEmptyEventCrash": {
+            "title": "Windows 事件記錄中記錄內容為空的錯誤事件時代理程式異常終止的問題",
+            "sub": "代理程式",
+            "desc": "即使收到內容為空的事件，代理程式也不會停止。不需要進行任何操作。"
+          },
+          "agentCrashCpu": {
+            "title": "同一程式反覆異常終止的 PC 上代理程式 CPU 使用率逐日上升的問題",
+            "sub": "代理程式",
+            "desc": "同一程式在 1 小時內再次終止時不會重新分析傾印，超過 1 小時後會再分析一次。即使當機不斷累積，代理程式 CPU 使用率也不會上升。"
+          },
+          "groupStatusInstallSpec": {
+            "title": "節點 › 現況 › 節點分組現況 中設定安裝程式需求後表格無法載入的問題",
+            "sub": "節點 › 現況",
+            "desc": "即使符合條件的安裝名稱很多，表格也能顯示。也修正了將安裝程式設為需求時一律顯示為未滿足的問題。"
+          },
+          "groupStatusCache": {
+            "title": "節點 › 現況 › 節點分組現況 中每次點擊儲存格或開啟節點詳情時都要等待的問題",
+            "sub": "節點 › 現況",
+            "desc": "伺服器會在 1 分鐘內重複使用已讀取的資料。再次點擊同一儲存格或開啟側邊抽屜時回應更快。"
+          }
+        }
+      }
+    },
+    "body": "/release_notes/1.6.242.1208/ko.md"
+  },
+  {
     "version": "1.6.242.1125",
     "slug": "1.6.242.1125",
     "date": "2026-11-25",
