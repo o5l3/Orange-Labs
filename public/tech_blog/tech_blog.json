@@ -5,11 +5,101 @@
       {
         "category": "Guide",
         "categoryColor": "#3b82f6",
+        "subject": "블루스크린 덤프가 다 쓰이기 전에 분석을 시작해 결과가 통째로 없어진 문제",
+        "content": "블루스크린 뒤 첫 부팅에서 에이전트가 미니덤프 파일이 다 쓰이기도 전에 분석을 시작해 버려 분석 결과가 아예 남지 않던 문제를 찾았다. 덤프 헤더 상태와 파일 쓰기 공유 상태로 '다 쓰였다'는 것을 판정하도록 바꿨다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.14",
+        "md": "/tech_blog/md/bsod-dump-incomplete-analysis-early-start.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "크래시 덤프만으로 원인을 추론하는 범용 분석 도구 완성과 사내 운영 플랫폼 신규 구축, 업무 USB 장치 접촉 불량 실시간 진단 도구 신설 — 주간 리뷰 (2026-12-14)",
+        "content": "Ghidra 기반 범용 크래시 분석 도구 완성, 사내 운영 플랫폼 Orange-BackOffice 신규 구축과 연관 조사 자동화, 통장프린터 등 업무 USB 장치 접촉 불량 실시간 진단 도구 신설, 전사 부하 보고서 서버 사전 집계 전환, 대시보드 결함 16건 점검을 다룬 Orange Labs 주간 개발 기록",
+        "readMinutes": "3",
+        "createdAt": "2026.12.14",
+        "md": "/tech_blog/md/weekly-review-2026-w51.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "에이전트가 시작한 직후 몇 초 동안의 증상이 서버에 끝내 올라가지 않는 문제",
+        "content": "에이전트 업데이트 직후 뜨는 SOFTWARE_UPDATED 증상이 배포 때마다 상당수 노드에서 서버에 빠지던 원인을 찾았다. 서버 전송 가능 여부를 나타내는 플래그가 첫 등록 전까지 false로 묶여 있어, 그 사이에 생긴 증상이 재전송 큐에도 쌓이지 못하고 사라지고 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/agent-startup-window-mqtt-detection-loss.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "시간별 통계가 DB를 쓰는 동안 잠금을 쥐고 있어 드라이버 종료가 늦어진 문제",
+        "content": "에이전트 종료 지연을 WPR로 추적하다 발견한 원인. 시간별 프로세스 통계가 자체 잠금을 쥔 상태로 SQLite에 쓰기를 하다 보니, 디스크가 느려지는 순간 이벤트 처리 스레드가 통째로 멈추고 그 여파로 드라이버 시작·종료 처리까지 늦어지고 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/hourly-stat-db-write-lock-contention-driver-shutdown.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "크래시로 생긴 껍데기 프로세스가 종료 코드 259로 읽혀 캐시에서 빠지지 않은 문제",
+        "content": "스레드가 0개인 채로 남은 크래시 껍데기 프로세스가 이미 끝났는데도 종료 코드 259(STILL_ACTIVE)로 읽혀, 프로세스 캐시 회수 로직을 계속 피해 가던 원인을 찾았다. 심지어 자동 분석이 이 껍데기를 분석 대상으로 고른 사례도 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/zombie-process-exit-code-259-cache-reap.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "노트북 한 대가 블루스크린 36건과 비정상종료 730건을 혼자 떠안은 이유",
+        "content": "한 고객사 PC 36대의 부하·증상을 분석하다, 유독 한 대의 NVIDIA 그래픽 노트북에서 블루스크린과 비정상종료가 몰려 있는 것을 발견했다. 커널 덤프 분석으로 드라이버의 DPC 폭주를 확인하고 재설치·검증까지 마친 사례.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.12",
+        "md": "/tech_blog/md/nvidia-driver-dpc-storm-bsod-single-laptop.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "PC 536대 전수 조사에서 비정상종료의 60%를 차지한 한 가지 소프트웨어",
+        "content": "한 대학교 PC 536대를 전수 조사해, 구형 CPU와 최신 CPU의 지연 차이를 수치로 확인하고 비정상종료의 60%가 PC 복구 솔루션 한 가지에 몰려 있다는 것을 찾아낸 분석 사례. 자사 에이전트의 자원 사용량도 투명하게 함께 공개했다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.12",
+        "md": "/tech_blog/md/pc-recovery-software-crash-dominance-536-fleet.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "PC 100여 대가 겪은 하루 56분 지연, 원인은 DRM 소프트웨어의 WMI 폭주",
+        "content": "한 고객사 PC 108대를 35일간 조사해 하루 평균 56분의 업무 지연을 찾아내고, 그중 약 3분의 1을 차지하는 WMI 과부하를 추적한 결과 DRM 소프트웨어가 1초 간격으로 프로세스 목록을 조회하고 있었다는 것을 확인한 분석 사례.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.09",
+        "md": "/tech_blog/md/wmi-overload-drm-process-polling-pc-latency.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "복제 이미지로 깐 PC 27대가 매니저에서 한 줄로 보이는 문제",
+        "content": "디스크 이미지를 복제해 배포한 PC 27대가 매니저 화면에는 한 줄의 노드로만 보이고 이름·IP가 몇 초 간격으로 계속 바뀌던 사례. 서버의 노드 식별 로직이 복제된 ID를 가진 PC를 구분하지 못한 원인을 찾아 guid 대조를 추가했다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.08",
+        "md": "/tech_blog/md/cloned-disk-image-duplicate-node-guid-mismatch.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
         "subject": "32비트 크래시 덤프의 2GB 넘는 주소가 부호 확장돼 분석기가 못 읽은 문제",
         "content": "32비트 프로세스의 메모리 덤프에서 2GB 이상 주소가 0xFFFFFFFF80000000 같은 부호 확장된 값으로 저장되는 것을 분석기가 그대로 계산에 써서, 메모리 공간 분석 결과가 int64 범위를 넘어 서버 저장까지 실패하던 사례를 정리한다.",
         "readMinutes": "3",
         "createdAt": "2026.12.07",
         "md": "/tech_blog/md/32bit-dump-sign-extended-address-gapbytes.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "SYN 패킷 한두 개만 사라져도 '연결이 느리다'로 잡히는 문제 — 재전송과 실제 지연 가르기",
+        "content": "TCP 연결 시간을 3초 기준으로 탐지하던 SLOW_SUCCESS 증상이, 실제로는 SYN 재전송 대기 시간과 뒤섞여 있었다는 것을 패킷 캡처로 확인하고 판정 기준을 재전송 횟수로 바꾼 과정.",
+        "readMinutes": "2",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/tcp-syn-retransmission-latency-false-positive.md"
       },
       {
         "category": "Dev Log",
@@ -1333,11 +1423,101 @@
       {
         "category": "Guide",
         "categoryColor": "#3b82f6",
+        "subject": "블루스크린 덤프가 다 쓰이기 전에 분석을 시작해 결과가 통째로 없어진 문제",
+        "content": "블루스크린 뒤 첫 부팅에서 에이전트가 미니덤프 파일이 다 쓰이기도 전에 분석을 시작해 버려 분석 결과가 아예 남지 않던 문제를 찾았다. 덤프 헤더 상태와 파일 쓰기 공유 상태로 '다 쓰였다'는 것을 판정하도록 바꿨다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.14",
+        "md": "/tech_blog/md/bsod-dump-incomplete-analysis-early-start.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "크래시 덤프만으로 원인을 추론하는 범용 분석 도구 완성과 사내 운영 플랫폼 신규 구축, 업무 USB 장치 접촉 불량 실시간 진단 도구 신설 — 주간 리뷰 (2026-12-14)",
+        "content": "Ghidra 기반 범용 크래시 분석 도구 완성, 사내 운영 플랫폼 Orange-BackOffice 신규 구축과 연관 조사 자동화, 통장프린터 등 업무 USB 장치 접촉 불량 실시간 진단 도구 신설, 전사 부하 보고서 서버 사전 집계 전환, 대시보드 결함 16건 점검을 다룬 Orange Labs 주간 개발 기록",
+        "readMinutes": "3",
+        "createdAt": "2026.12.14",
+        "md": "/tech_blog/md/weekly-review-2026-w51.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "에이전트가 시작한 직후 몇 초 동안의 증상이 서버에 끝내 올라가지 않는 문제",
+        "content": "에이전트 업데이트 직후 뜨는 SOFTWARE_UPDATED 증상이 배포 때마다 상당수 노드에서 서버에 빠지던 원인을 찾았다. 서버 전송 가능 여부를 나타내는 플래그가 첫 등록 전까지 false로 묶여 있어, 그 사이에 생긴 증상이 재전송 큐에도 쌓이지 못하고 사라지고 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/agent-startup-window-mqtt-detection-loss.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "시간별 통계가 DB를 쓰는 동안 잠금을 쥐고 있어 드라이버 종료가 늦어진 문제",
+        "content": "에이전트 종료 지연을 WPR로 추적하다 발견한 원인. 시간별 프로세스 통계가 자체 잠금을 쥔 상태로 SQLite에 쓰기를 하다 보니, 디스크가 느려지는 순간 이벤트 처리 스레드가 통째로 멈추고 그 여파로 드라이버 시작·종료 처리까지 늦어지고 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/hourly-stat-db-write-lock-contention-driver-shutdown.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "크래시로 생긴 껍데기 프로세스가 종료 코드 259로 읽혀 캐시에서 빠지지 않은 문제",
+        "content": "스레드가 0개인 채로 남은 크래시 껍데기 프로세스가 이미 끝났는데도 종료 코드 259(STILL_ACTIVE)로 읽혀, 프로세스 캐시 회수 로직을 계속 피해 가던 원인을 찾았다. 심지어 자동 분석이 이 껍데기를 분석 대상으로 고른 사례도 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/zombie-process-exit-code-259-cache-reap.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "노트북 한 대가 블루스크린 36건과 비정상종료 730건을 혼자 떠안은 이유",
+        "content": "한 고객사 PC 36대의 부하·증상을 분석하다, 유독 한 대의 NVIDIA 그래픽 노트북에서 블루스크린과 비정상종료가 몰려 있는 것을 발견했다. 커널 덤프 분석으로 드라이버의 DPC 폭주를 확인하고 재설치·검증까지 마친 사례.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.12",
+        "md": "/tech_blog/md/nvidia-driver-dpc-storm-bsod-single-laptop.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "PC 536대 전수 조사에서 비정상종료의 60%를 차지한 한 가지 소프트웨어",
+        "content": "한 대학교 PC 536대를 전수 조사해, 구형 CPU와 최신 CPU의 지연 차이를 수치로 확인하고 비정상종료의 60%가 PC 복구 솔루션 한 가지에 몰려 있다는 것을 찾아낸 분석 사례. 자사 에이전트의 자원 사용량도 투명하게 함께 공개했다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.12",
+        "md": "/tech_blog/md/pc-recovery-software-crash-dominance-536-fleet.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "PC 100여 대가 겪은 하루 56분 지연, 원인은 DRM 소프트웨어의 WMI 폭주",
+        "content": "한 고객사 PC 108대를 35일간 조사해 하루 평균 56분의 업무 지연을 찾아내고, 그중 약 3분의 1을 차지하는 WMI 과부하를 추적한 결과 DRM 소프트웨어가 1초 간격으로 프로세스 목록을 조회하고 있었다는 것을 확인한 분석 사례.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.09",
+        "md": "/tech_blog/md/wmi-overload-drm-process-polling-pc-latency.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "복제 이미지로 깐 PC 27대가 매니저에서 한 줄로 보이는 문제",
+        "content": "디스크 이미지를 복제해 배포한 PC 27대가 매니저 화면에는 한 줄의 노드로만 보이고 이름·IP가 몇 초 간격으로 계속 바뀌던 사례. 서버의 노드 식별 로직이 복제된 ID를 가진 PC를 구분하지 못한 원인을 찾아 guid 대조를 추가했다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.08",
+        "md": "/tech_blog/md/cloned-disk-image-duplicate-node-guid-mismatch.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
         "subject": "Addresses Above 2 GB in 32-bit Crash Dumps Were Sign-Extended and the Analyzer Could Not Read Them",
         "content": "In memory dumps of 32-bit processes, addresses at or above 2 GB are stored as sign-extended values such as 0xFFFFFFFF80000000. The analyzer used them in calculations as-is, so its memory-space analysis overflowed the int64 range and even saving the result to the server failed. This post walks through the case.",
         "readMinutes": "3",
         "createdAt": "2026.12.07",
         "md": "/tech_blog/md/32bit-dump-sign-extended-address-gapbytes.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "SYN 패킷 한두 개만 사라져도 '연결이 느리다'로 잡히는 문제 — 재전송과 실제 지연 가르기",
+        "content": "TCP 연결 시간을 3초 기준으로 탐지하던 SLOW_SUCCESS 증상이, 실제로는 SYN 재전송 대기 시간과 뒤섞여 있었다는 것을 패킷 캡처로 확인하고 판정 기준을 재전송 횟수로 바꾼 과정.",
+        "readMinutes": "2",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/tcp-syn-retransmission-latency-false-positive.md"
       },
       {
         "category": "Dev Log",
@@ -2661,11 +2841,101 @@
       {
         "category": "Guide",
         "categoryColor": "#3b82f6",
+        "subject": "블루스크린 덤프가 다 쓰이기 전에 분석을 시작해 결과가 통째로 없어진 문제",
+        "content": "블루스크린 뒤 첫 부팅에서 에이전트가 미니덤프 파일이 다 쓰이기도 전에 분석을 시작해 버려 분석 결과가 아예 남지 않던 문제를 찾았다. 덤프 헤더 상태와 파일 쓰기 공유 상태로 '다 쓰였다'는 것을 판정하도록 바꿨다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.14",
+        "md": "/tech_blog/md/bsod-dump-incomplete-analysis-early-start.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "크래시 덤프만으로 원인을 추론하는 범용 분석 도구 완성과 사내 운영 플랫폼 신규 구축, 업무 USB 장치 접촉 불량 실시간 진단 도구 신설 — 주간 리뷰 (2026-12-14)",
+        "content": "Ghidra 기반 범용 크래시 분석 도구 완성, 사내 운영 플랫폼 Orange-BackOffice 신규 구축과 연관 조사 자동화, 통장프린터 등 업무 USB 장치 접촉 불량 실시간 진단 도구 신설, 전사 부하 보고서 서버 사전 집계 전환, 대시보드 결함 16건 점검을 다룬 Orange Labs 주간 개발 기록",
+        "readMinutes": "3",
+        "createdAt": "2026.12.14",
+        "md": "/tech_blog/md/weekly-review-2026-w51.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "에이전트가 시작한 직후 몇 초 동안의 증상이 서버에 끝내 올라가지 않는 문제",
+        "content": "에이전트 업데이트 직후 뜨는 SOFTWARE_UPDATED 증상이 배포 때마다 상당수 노드에서 서버에 빠지던 원인을 찾았다. 서버 전송 가능 여부를 나타내는 플래그가 첫 등록 전까지 false로 묶여 있어, 그 사이에 생긴 증상이 재전송 큐에도 쌓이지 못하고 사라지고 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/agent-startup-window-mqtt-detection-loss.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "시간별 통계가 DB를 쓰는 동안 잠금을 쥐고 있어 드라이버 종료가 늦어진 문제",
+        "content": "에이전트 종료 지연을 WPR로 추적하다 발견한 원인. 시간별 프로세스 통계가 자체 잠금을 쥔 상태로 SQLite에 쓰기를 하다 보니, 디스크가 느려지는 순간 이벤트 처리 스레드가 통째로 멈추고 그 여파로 드라이버 시작·종료 처리까지 늦어지고 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/hourly-stat-db-write-lock-contention-driver-shutdown.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "크래시로 생긴 껍데기 프로세스가 종료 코드 259로 읽혀 캐시에서 빠지지 않은 문제",
+        "content": "스레드가 0개인 채로 남은 크래시 껍데기 프로세스가 이미 끝났는데도 종료 코드 259(STILL_ACTIVE)로 읽혀, 프로세스 캐시 회수 로직을 계속 피해 가던 원인을 찾았다. 심지어 자동 분석이 이 껍데기를 분석 대상으로 고른 사례도 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/zombie-process-exit-code-259-cache-reap.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "노트북 한 대가 블루스크린 36건과 비정상종료 730건을 혼자 떠안은 이유",
+        "content": "한 고객사 PC 36대의 부하·증상을 분석하다, 유독 한 대의 NVIDIA 그래픽 노트북에서 블루스크린과 비정상종료가 몰려 있는 것을 발견했다. 커널 덤프 분석으로 드라이버의 DPC 폭주를 확인하고 재설치·검증까지 마친 사례.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.12",
+        "md": "/tech_blog/md/nvidia-driver-dpc-storm-bsod-single-laptop.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "PC 536대 전수 조사에서 비정상종료의 60%를 차지한 한 가지 소프트웨어",
+        "content": "한 대학교 PC 536대를 전수 조사해, 구형 CPU와 최신 CPU의 지연 차이를 수치로 확인하고 비정상종료의 60%가 PC 복구 솔루션 한 가지에 몰려 있다는 것을 찾아낸 분석 사례. 자사 에이전트의 자원 사용량도 투명하게 함께 공개했다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.12",
+        "md": "/tech_blog/md/pc-recovery-software-crash-dominance-536-fleet.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "PC 100여 대가 겪은 하루 56분 지연, 원인은 DRM 소프트웨어의 WMI 폭주",
+        "content": "한 고객사 PC 108대를 35일간 조사해 하루 평균 56분의 업무 지연을 찾아내고, 그중 약 3분의 1을 차지하는 WMI 과부하를 추적한 결과 DRM 소프트웨어가 1초 간격으로 프로세스 목록을 조회하고 있었다는 것을 확인한 분석 사례.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.09",
+        "md": "/tech_blog/md/wmi-overload-drm-process-polling-pc-latency.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "복제 이미지로 깐 PC 27대가 매니저에서 한 줄로 보이는 문제",
+        "content": "디스크 이미지를 복제해 배포한 PC 27대가 매니저 화면에는 한 줄의 노드로만 보이고 이름·IP가 몇 초 간격으로 계속 바뀌던 사례. 서버의 노드 식별 로직이 복제된 ID를 가진 PC를 구분하지 못한 원인을 찾아 guid 대조를 추가했다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.08",
+        "md": "/tech_blog/md/cloned-disk-image-duplicate-node-guid-mismatch.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
         "subject": "32 位崩溃转储中超过 2GB 的地址被符号扩展，导致分析器无法读取",
         "content": "在 32 位进程的内存转储中，2GB 及以上的地址会以 0xFFFFFFFF80000000 这样的符号扩展值保存。分析器直接将其用于计算，使内存空间分析结果超出 int64 范围，连保存到服务器也失败了。本文梳理这一案例。",
         "readMinutes": "3",
         "createdAt": "2026.12.07",
         "md": "/tech_blog/md/32bit-dump-sign-extended-address-gapbytes.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "SYN 패킷 한두 개만 사라져도 '연결이 느리다'로 잡히는 문제 — 재전송과 실제 지연 가르기",
+        "content": "TCP 연결 시간을 3초 기준으로 탐지하던 SLOW_SUCCESS 증상이, 실제로는 SYN 재전송 대기 시간과 뒤섞여 있었다는 것을 패킷 캡처로 확인하고 판정 기준을 재전송 횟수로 바꾼 과정.",
+        "readMinutes": "2",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/tcp-syn-retransmission-latency-false-positive.md"
       },
       {
         "category": "Dev Log",
@@ -3989,11 +4259,101 @@
       {
         "category": "Guide",
         "categoryColor": "#3b82f6",
+        "subject": "블루스크린 덤프가 다 쓰이기 전에 분석을 시작해 결과가 통째로 없어진 문제",
+        "content": "블루스크린 뒤 첫 부팅에서 에이전트가 미니덤프 파일이 다 쓰이기도 전에 분석을 시작해 버려 분석 결과가 아예 남지 않던 문제를 찾았다. 덤프 헤더 상태와 파일 쓰기 공유 상태로 '다 쓰였다'는 것을 판정하도록 바꿨다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.14",
+        "md": "/tech_blog/md/bsod-dump-incomplete-analysis-early-start.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "크래시 덤프만으로 원인을 추론하는 범용 분석 도구 완성과 사내 운영 플랫폼 신규 구축, 업무 USB 장치 접촉 불량 실시간 진단 도구 신설 — 주간 리뷰 (2026-12-14)",
+        "content": "Ghidra 기반 범용 크래시 분석 도구 완성, 사내 운영 플랫폼 Orange-BackOffice 신규 구축과 연관 조사 자동화, 통장프린터 등 업무 USB 장치 접촉 불량 실시간 진단 도구 신설, 전사 부하 보고서 서버 사전 집계 전환, 대시보드 결함 16건 점검을 다룬 Orange Labs 주간 개발 기록",
+        "readMinutes": "3",
+        "createdAt": "2026.12.14",
+        "md": "/tech_blog/md/weekly-review-2026-w51.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "에이전트가 시작한 직후 몇 초 동안의 증상이 서버에 끝내 올라가지 않는 문제",
+        "content": "에이전트 업데이트 직후 뜨는 SOFTWARE_UPDATED 증상이 배포 때마다 상당수 노드에서 서버에 빠지던 원인을 찾았다. 서버 전송 가능 여부를 나타내는 플래그가 첫 등록 전까지 false로 묶여 있어, 그 사이에 생긴 증상이 재전송 큐에도 쌓이지 못하고 사라지고 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/agent-startup-window-mqtt-detection-loss.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "시간별 통계가 DB를 쓰는 동안 잠금을 쥐고 있어 드라이버 종료가 늦어진 문제",
+        "content": "에이전트 종료 지연을 WPR로 추적하다 발견한 원인. 시간별 프로세스 통계가 자체 잠금을 쥔 상태로 SQLite에 쓰기를 하다 보니, 디스크가 느려지는 순간 이벤트 처리 스레드가 통째로 멈추고 그 여파로 드라이버 시작·종료 처리까지 늦어지고 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/hourly-stat-db-write-lock-contention-driver-shutdown.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "크래시로 생긴 껍데기 프로세스가 종료 코드 259로 읽혀 캐시에서 빠지지 않은 문제",
+        "content": "스레드가 0개인 채로 남은 크래시 껍데기 프로세스가 이미 끝났는데도 종료 코드 259(STILL_ACTIVE)로 읽혀, 프로세스 캐시 회수 로직을 계속 피해 가던 원인을 찾았다. 심지어 자동 분석이 이 껍데기를 분석 대상으로 고른 사례도 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/zombie-process-exit-code-259-cache-reap.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "노트북 한 대가 블루스크린 36건과 비정상종료 730건을 혼자 떠안은 이유",
+        "content": "한 고객사 PC 36대의 부하·증상을 분석하다, 유독 한 대의 NVIDIA 그래픽 노트북에서 블루스크린과 비정상종료가 몰려 있는 것을 발견했다. 커널 덤프 분석으로 드라이버의 DPC 폭주를 확인하고 재설치·검증까지 마친 사례.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.12",
+        "md": "/tech_blog/md/nvidia-driver-dpc-storm-bsod-single-laptop.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "PC 536대 전수 조사에서 비정상종료의 60%를 차지한 한 가지 소프트웨어",
+        "content": "한 대학교 PC 536대를 전수 조사해, 구형 CPU와 최신 CPU의 지연 차이를 수치로 확인하고 비정상종료의 60%가 PC 복구 솔루션 한 가지에 몰려 있다는 것을 찾아낸 분석 사례. 자사 에이전트의 자원 사용량도 투명하게 함께 공개했다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.12",
+        "md": "/tech_blog/md/pc-recovery-software-crash-dominance-536-fleet.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "PC 100여 대가 겪은 하루 56분 지연, 원인은 DRM 소프트웨어의 WMI 폭주",
+        "content": "한 고객사 PC 108대를 35일간 조사해 하루 평균 56분의 업무 지연을 찾아내고, 그중 약 3분의 1을 차지하는 WMI 과부하를 추적한 결과 DRM 소프트웨어가 1초 간격으로 프로세스 목록을 조회하고 있었다는 것을 확인한 분석 사례.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.09",
+        "md": "/tech_blog/md/wmi-overload-drm-process-polling-pc-latency.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "복제 이미지로 깐 PC 27대가 매니저에서 한 줄로 보이는 문제",
+        "content": "디스크 이미지를 복제해 배포한 PC 27대가 매니저 화면에는 한 줄의 노드로만 보이고 이름·IP가 몇 초 간격으로 계속 바뀌던 사례. 서버의 노드 식별 로직이 복제된 ID를 가진 PC를 구분하지 못한 원인을 찾아 guid 대조를 추가했다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.08",
+        "md": "/tech_blog/md/cloned-disk-image-duplicate-node-guid-mismatch.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
         "subject": "32 位元當機傾印中超過 2GB 的位址被符號延伸，導致分析器無法讀取",
         "content": "在 32 位元行程的記憶體傾印中，2GB 以上的位址會以 0xFFFFFFFF80000000 這類符號延伸的值儲存。分析器直接將其用於計算，使記憶體空間分析結果超出 int64 範圍，連儲存到伺服器也失敗了。本文梳理這個案例。",
         "readMinutes": "3",
         "createdAt": "2026.12.07",
         "md": "/tech_blog/md/32bit-dump-sign-extended-address-gapbytes.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "SYN 패킷 한두 개만 사라져도 '연결이 느리다'로 잡히는 문제 — 재전송과 실제 지연 가르기",
+        "content": "TCP 연결 시간을 3초 기준으로 탐지하던 SLOW_SUCCESS 증상이, 실제로는 SYN 재전송 대기 시간과 뒤섞여 있었다는 것을 패킷 캡처로 확인하고 판정 기준을 재전송 횟수로 바꾼 과정.",
+        "readMinutes": "2",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/tcp-syn-retransmission-latency-false-positive.md"
       },
       {
         "category": "Dev Log",
@@ -5317,11 +5677,101 @@
       {
         "category": "Guide",
         "categoryColor": "#3b82f6",
+        "subject": "블루스크린 덤프가 다 쓰이기 전에 분석을 시작해 결과가 통째로 없어진 문제",
+        "content": "블루스크린 뒤 첫 부팅에서 에이전트가 미니덤프 파일이 다 쓰이기도 전에 분석을 시작해 버려 분석 결과가 아예 남지 않던 문제를 찾았다. 덤프 헤더 상태와 파일 쓰기 공유 상태로 '다 쓰였다'는 것을 판정하도록 바꿨다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.14",
+        "md": "/tech_blog/md/bsod-dump-incomplete-analysis-early-start.md"
+      },
+      {
+        "category": "Dev Log",
+        "categoryColor": "#8b5cf6",
+        "subject": "크래시 덤프만으로 원인을 추론하는 범용 분석 도구 완성과 사내 운영 플랫폼 신규 구축, 업무 USB 장치 접촉 불량 실시간 진단 도구 신설 — 주간 리뷰 (2026-12-14)",
+        "content": "Ghidra 기반 범용 크래시 분석 도구 완성, 사내 운영 플랫폼 Orange-BackOffice 신규 구축과 연관 조사 자동화, 통장프린터 등 업무 USB 장치 접촉 불량 실시간 진단 도구 신설, 전사 부하 보고서 서버 사전 집계 전환, 대시보드 결함 16건 점검을 다룬 Orange Labs 주간 개발 기록",
+        "readMinutes": "3",
+        "createdAt": "2026.12.14",
+        "md": "/tech_blog/md/weekly-review-2026-w51.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "에이전트가 시작한 직후 몇 초 동안의 증상이 서버에 끝내 올라가지 않는 문제",
+        "content": "에이전트 업데이트 직후 뜨는 SOFTWARE_UPDATED 증상이 배포 때마다 상당수 노드에서 서버에 빠지던 원인을 찾았다. 서버 전송 가능 여부를 나타내는 플래그가 첫 등록 전까지 false로 묶여 있어, 그 사이에 생긴 증상이 재전송 큐에도 쌓이지 못하고 사라지고 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/agent-startup-window-mqtt-detection-loss.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "시간별 통계가 DB를 쓰는 동안 잠금을 쥐고 있어 드라이버 종료가 늦어진 문제",
+        "content": "에이전트 종료 지연을 WPR로 추적하다 발견한 원인. 시간별 프로세스 통계가 자체 잠금을 쥔 상태로 SQLite에 쓰기를 하다 보니, 디스크가 느려지는 순간 이벤트 처리 스레드가 통째로 멈추고 그 여파로 드라이버 시작·종료 처리까지 늦어지고 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/hourly-stat-db-write-lock-contention-driver-shutdown.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "크래시로 생긴 껍데기 프로세스가 종료 코드 259로 읽혀 캐시에서 빠지지 않은 문제",
+        "content": "스레드가 0개인 채로 남은 크래시 껍데기 프로세스가 이미 끝났는데도 종료 코드 259(STILL_ACTIVE)로 읽혀, 프로세스 캐시 회수 로직을 계속 피해 가던 원인을 찾았다. 심지어 자동 분석이 이 껍데기를 분석 대상으로 고른 사례도 있었다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.13",
+        "md": "/tech_blog/md/zombie-process-exit-code-259-cache-reap.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "노트북 한 대가 블루스크린 36건과 비정상종료 730건을 혼자 떠안은 이유",
+        "content": "한 고객사 PC 36대의 부하·증상을 분석하다, 유독 한 대의 NVIDIA 그래픽 노트북에서 블루스크린과 비정상종료가 몰려 있는 것을 발견했다. 커널 덤프 분석으로 드라이버의 DPC 폭주를 확인하고 재설치·검증까지 마친 사례.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.12",
+        "md": "/tech_blog/md/nvidia-driver-dpc-storm-bsod-single-laptop.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "PC 536대 전수 조사에서 비정상종료의 60%를 차지한 한 가지 소프트웨어",
+        "content": "한 대학교 PC 536대를 전수 조사해, 구형 CPU와 최신 CPU의 지연 차이를 수치로 확인하고 비정상종료의 60%가 PC 복구 솔루션 한 가지에 몰려 있다는 것을 찾아낸 분석 사례. 자사 에이전트의 자원 사용량도 투명하게 함께 공개했다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.12",
+        "md": "/tech_blog/md/pc-recovery-software-crash-dominance-536-fleet.md"
+      },
+      {
+        "category": "Report",
+        "categoryColor": "#10b981",
+        "subject": "PC 100여 대가 겪은 하루 56분 지연, 원인은 DRM 소프트웨어의 WMI 폭주",
+        "content": "한 고객사 PC 108대를 35일간 조사해 하루 평균 56분의 업무 지연을 찾아내고, 그중 약 3분의 1을 차지하는 WMI 과부하를 추적한 결과 DRM 소프트웨어가 1초 간격으로 프로세스 목록을 조회하고 있었다는 것을 확인한 분석 사례.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.09",
+        "md": "/tech_blog/md/wmi-overload-drm-process-polling-pc-latency.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "복제 이미지로 깐 PC 27대가 매니저에서 한 줄로 보이는 문제",
+        "content": "디스크 이미지를 복제해 배포한 PC 27대가 매니저 화면에는 한 줄의 노드로만 보이고 이름·IP가 몇 초 간격으로 계속 바뀌던 사례. 서버의 노드 식별 로직이 복제된 ID를 가진 PC를 구분하지 못한 원인을 찾아 guid 대조를 추가했다.",
+        "readMinutes": "1",
+        "createdAt": "2026.12.08",
+        "md": "/tech_blog/md/cloned-disk-image-duplicate-node-guid-mismatch.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
         "subject": "32 ビットのクラッシュダンプで 2GB を超えるアドレスが符号拡張され、解析器が読めなかった問題",
         "content": "32 ビットプロセスのメモリダンプでは、2GB 以上のアドレスが 0xFFFFFFFF80000000 のような符号拡張された値で保存される。解析器がそれをそのまま計算に使ったため、メモリ空間の解析結果が int64 の範囲を超え、サーバーへの保存まで失敗していた事例を整理する。",
         "readMinutes": "3",
         "createdAt": "2026.12.07",
         "md": "/tech_blog/md/32bit-dump-sign-extended-address-gapbytes.md"
+      },
+      {
+        "category": "Guide",
+        "categoryColor": "#3b82f6",
+        "subject": "SYN 패킷 한두 개만 사라져도 '연결이 느리다'로 잡히는 문제 — 재전송과 실제 지연 가르기",
+        "content": "TCP 연결 시간을 3초 기준으로 탐지하던 SLOW_SUCCESS 증상이, 실제로는 SYN 재전송 대기 시간과 뒤섞여 있었다는 것을 패킷 캡처로 확인하고 판정 기준을 재전송 횟수로 바꾼 과정.",
+        "readMinutes": "2",
+        "createdAt": "2026.12.07",
+        "md": "/tech_blog/md/tcp-syn-retransmission-latency-false-positive.md"
       },
       {
         "category": "Dev Log",
