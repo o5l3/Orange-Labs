@@ -2644,5 +2644,185 @@
       "title": "繰り返しクラッシュが 1 万件たまるとエージェントの CPU が日ごとに上がった原因 — SQLite の UPDATE クエリプラン",
       "excerpt": "同じプログラムが 1 日に数千回異常終了する PC で、エージェントの CPU が再起動直後の 0.2% から 5 日で 6% 台まで上がった事例。SQLite の UPDATE 文が補助インデックスを使い、呼び出しごとに 19.8 秒ずつ DB 接続をつかんでいた原因を突き止めて主キー検索に変え、繰り返しクラッシュの自動解析頻度を 1 時間に 1 回に制限した過程を整理する。"
     }
+  },
+  "bsod-dump-incomplete-analysis-early-start": {
+    "en": {
+      "title": "Analysis of a Blue-Screen Dump Started Before the Dump Was Fully Written, and the Results Vanished Entirely",
+      "excerpt": "On the first boot after a blue screen, the agent started analyzing the minidump before the file had finished being written, so no analysis result was left at all. We changed it to judge that the dump is complete from the dump header state and the file's write-sharing state."
+    },
+    "zh": {
+      "title": "蓝屏转储尚未写完就开始分析，导致分析结果整个丢失的问题",
+      "excerpt": "我们发现，在蓝屏后的首次开机中，代理在小型转储文件还没写完时就开始分析，结果完全没有留下分析结果。现已改为依据转储头部状态与文件写入共享状态来判定“已写完”。"
+    },
+    "zh-Hant": {
+      "title": "藍屏傾印尚未寫完就開始分析，導致分析結果整個遺失的問題",
+      "excerpt": "我們發現，在藍屏後的首次開機中，代理程式在小型傾印檔還沒寫完時就開始分析，結果完全沒有留下分析結果。現已改為依據傾印標頭狀態與檔案寫入共用狀態來判定「已寫完」。"
+    },
+    "ja": {
+      "title": "ブルースクリーンのダンプが書き終わる前に解析を始め、結果が丸ごと消えていた問題",
+      "excerpt": "ブルースクリーン後の最初の起動で、エージェントがミニダンプファイルの書き込みが終わる前に解析を始めてしまい、解析結果がまったく残らない問題を見つけた。ダンプヘッダーの状態とファイルの書き込み共有状態で「書き終わった」ことを判定するように変えた。"
+    }
+  },
+  "weekly-review-2026-w51": {
+    "en": {
+      "title": "Completing a General-Purpose Tool That Infers Causes from Crash Dumps Alone, Building a New In-House Operations Platform, and a New Real-Time Diagnostic Tool for Poor Contact on Work USB Devices — Weekly Review (2026-12-14)",
+      "excerpt": "Orange Labs weekly development log covering the completion of a Ghidra-based general-purpose crash analysis tool, the new in-house operations platform Orange-BackOffice with automated related-issue research, a new real-time diagnostic tool for poor contact on work USB devices such as passbook printers, moving the company-wide load report to server-side pre-aggregation, and a review of 16 dashboard defects."
+    },
+    "zh": {
+      "title": "完成仅凭崩溃转储推断原因的通用分析工具、新建公司内部运营平台、新设业务 USB 设备接触不良实时诊断工具 —— 周报（2026-12-14）",
+      "excerpt": "Orange Labs 周度开发记录：完成基于 Ghidra 的通用崩溃分析工具；新建公司内部运营平台 Orange-BackOffice 并实现关联调查自动化；新设存折打印机等业务 USB 设备接触不良的实时诊断工具；全公司负载报告改为服务器端预聚合；以及检查仪表板缺陷 16 项。"
+    },
+    "zh-Hant": {
+      "title": "完成僅憑當機傾印推斷原因的通用分析工具、新建公司內部營運平台、新設業務 USB 裝置接觸不良即時診斷工具 —— 週報（2026-12-14）",
+      "excerpt": "Orange Labs 週度開發記錄：完成以 Ghidra 為基礎的通用當機分析工具；新建公司內部營運平台 Orange-BackOffice 並實現關聯調查自動化；新設存摺印表機等業務 USB 裝置接觸不良的即時診斷工具；全公司負載報告改為伺服器端預先彙總；以及檢查儀表板缺陷 16 項。"
+    },
+    "ja": {
+      "title": "クラッシュダンプだけで原因を推論する汎用解析ツールの完成と社内運用プラットフォームの新規構築、業務用 USB 機器の接触不良をリアルタイムに診断するツールの新設 — 週次レビュー（2026-12-14）",
+      "excerpt": "Ghidra ベースの汎用クラッシュ解析ツールの完成、社内運用プラットフォーム Orange-BackOffice の新規構築と関連調査の自動化、通帳プリンターなど業務用 USB 機器の接触不良をリアルタイムに診断するツールの新設、全社負荷レポートのサーバー事前集計への移行、ダッシュボードの不具合 16 件の点検を扱った Orange Labs の週次開発記録。"
+    }
+  },
+  "agent-startup-window-mqtt-detection-loss": {
+    "en": {
+      "title": "Symptoms from the First Few Seconds After Agent Startup Never Reached the Server",
+      "excerpt": "We found why the SOFTWARE_UPDATED symptom raised right after an agent update went missing on the server from a large share of nodes at every rollout. The flag that says whether sending to the server is possible stayed pinned to false until the first registration, so symptoms raised in that window could not even enter the retransmission queue and were lost."
+    },
+    "zh": {
+      "title": "代理启动后几秒内产生的症状始终没有上报到服务器的问题",
+      "excerpt": "我们找到了代理更新后立即产生的 SOFTWARE_UPDATED 症状每次部署都在相当多节点上漏报的原因。表示能否向服务器发送的标志在首次注册前一直被固定为 false，这段时间产生的症状连重传队列都进不去，就此消失。"
+    },
+    "zh-Hant": {
+      "title": "代理程式啟動後幾秒內產生的症狀始終沒有回報到伺服器的問題",
+      "excerpt": "我們找到了代理程式更新後立即產生的 SOFTWARE_UPDATED 症狀每次部署都在相當多節點上漏報的原因。表示能否向伺服器傳送的旗標在首次註冊前一直被固定為 false，這段期間產生的症狀連重送佇列都進不去，就此消失。"
+    },
+    "ja": {
+      "title": "エージェント起動直後の数秒間に発生した症状がサーバーに最後まで上がらない問題",
+      "excerpt": "エージェント更新直後に出る SOFTWARE_UPDATED 症状が、配布のたびに相当数のノードでサーバーに届かなかった原因を突き止めた。サーバーへ送信できるかを示すフラグが最初の登録まで false に固定されていたため、その間に発生した症状は再送キューにも積まれずに消えていた。"
+    }
+  },
+  "hourly-stat-db-write-lock-contention-driver-shutdown": {
+    "en": {
+      "title": "Hourly Statistics Held a Lock While Writing to the DB, Delaying Driver Shutdown",
+      "excerpt": "A cause found while tracing agent shutdown delays with WPR. The hourly process statistics wrote to SQLite while holding their own lock, so the moment the disk slowed down the whole event-processing thread stalled, and as a knock-on effect even driver start and stop handling was delayed."
+    },
+    "zh": {
+      "title": "小时统计在写入数据库时持有锁，导致驱动终止变慢的问题",
+      "excerpt": "这是用 WPR 追踪代理终止延迟时发现的原因。小时级进程统计在持有自身锁的状态下写入 SQLite，一旦磁盘变慢，事件处理线程就整个停住，进而连驱动的启动与终止处理也被拖慢。"
+    },
+    "zh-Hant": {
+      "title": "每小時統計在寫入資料庫時持有鎖，導致驅動程式結束變慢的問題",
+      "excerpt": "這是用 WPR 追蹤代理程式結束延遲時發現的原因。每小時行程統計在持有自身鎖的狀態下寫入 SQLite，一旦磁碟變慢，事件處理執行緒就整個停住，進而連驅動程式的啟動與結束處理也被拖慢。"
+    },
+    "ja": {
+      "title": "時間別統計が DB への書き込み中にロックを握り、ドライバーの終了が遅れた問題",
+      "excerpt": "エージェントの終了遅延を WPR で追跡していて見つけた原因。時間別のプロセス統計が自前のロックを握ったまま SQLite に書き込んでいたため、ディスクが遅くなった瞬間にイベント処理スレッドが丸ごと止まり、その影響でドライバーの開始・終了処理まで遅れていた。"
+    }
+  },
+  "zombie-process-exit-code-259-cache-reap": {
+    "en": {
+      "title": "Shell Processes Left by Crashes Read Exit Code 259 and Never Left the Cache",
+      "excerpt": "We found why crash shell processes left with zero threads, although already finished, read as exit code 259 (STILL_ACTIVE) and kept slipping past the process-cache reclaim logic. In one case automatic analysis even picked such a shell as its analysis target."
+    },
+    "zh": {
+      "title": "崩溃遗留的空壳进程被读成退出码 259，始终无法从缓存中清除的问题",
+      "excerpt": "我们找到了原因：线程数为 0 的崩溃空壳进程虽然早已结束，却被读成退出码 259（STILL_ACTIVE），一直躲过进程缓存的回收逻辑。甚至出现过自动分析把这种空壳选为分析对象的情况。"
+    },
+    "zh-Hant": {
+      "title": "當機遺留的空殼行程被讀成結束代碼 259，始終無法從快取中清除的問題",
+      "excerpt": "我們找到了原因：執行緒數為 0 的當機空殼行程雖然早已結束，卻被讀成結束代碼 259（STILL_ACTIVE），一直躲過行程快取的回收邏輯。甚至出現過自動分析把這種空殼選為分析對象的情況。"
+    },
+    "ja": {
+      "title": "クラッシュで残った抜け殻プロセスが終了コード 259 と読まれ、キャッシュから外れなかった問題",
+      "excerpt": "スレッドが 0 個のまま残ったクラッシュの抜け殻プロセスが、すでに終わっているのに終了コード 259（STILL_ACTIVE）と読まれ、プロセスキャッシュの回収ロジックを避け続けていた原因を見つけた。自動解析がこの抜け殻を解析対象に選んだ事例さえあった。"
+    }
+  },
+  "nvidia-driver-dpc-storm-bsod-single-laptop": {
+    "en": {
+      "title": "Why a Single Laptop Accounted for 36 Blue Screens and 730 Abnormal Terminations on Its Own",
+      "excerpt": "While analyzing the load and symptoms of 36 PCs at one customer, we found blue screens and abnormal terminations concentrated on a single laptop with NVIDIA graphics. A case in which kernel dump analysis confirmed a DPC storm in the driver, followed by reinstallation and verification."
+    },
+    "zh": {
+      "title": "一台笔记本独自承担 36 次蓝屏和 730 次异常终止的原因",
+      "excerpt": "在分析某客户 36 台 PC 的负载与症状时，我们发现蓝屏与异常终止集中在一台搭载 NVIDIA 显卡的笔记本上。本案例通过内核转储分析确认了驱动的 DPC 风暴，并完成了重装与验证。"
+    },
+    "zh-Hant": {
+      "title": "一台筆電獨自承擔 36 次藍屏和 730 次異常終止的原因",
+      "excerpt": "在分析某客戶 36 台 PC 的負載與症狀時，我們發現藍屏與異常終止集中在一台搭載 NVIDIA 顯示卡的筆電上。本案例透過核心傾印分析確認了驅動程式的 DPC 風暴，並完成了重新安裝與驗證。"
+    },
+    "ja": {
+      "title": "ノート PC 1 台がブルースクリーン 36 件と異常終了 730 件を一手に抱えていた理由",
+      "excerpt": "ある顧客の PC 36 台の負荷と症状を分析していて、NVIDIA グラフィックス搭載のノート PC 1 台にだけブルースクリーンと異常終了が集中していることを見つけた。カーネルダンプの解析でドライバーの DPC の暴走を確認し、再インストールと検証まで終えた事例。"
+    }
+  },
+  "pc-recovery-software-crash-dominance-536-fleet": {
+    "en": {
+      "title": "One Piece of Software Accounted for 60% of Abnormal Terminations in a Survey of All 536 PCs",
+      "excerpt": "An analysis case in which we surveyed all 536 PCs at a university, quantified the latency gap between older and newer CPUs, and found that 60% of abnormal terminations were concentrated in a single PC recovery solution. We also disclosed our own agent's resource usage alongside it."
+    },
+    "zh": {
+      "title": "全面调查 536 台 PC，一款软件占了异常终止的 60%",
+      "excerpt": "本分析案例对某大学的 536 台 PC 进行了全面调查，以数据确认了旧款与新款 CPU 之间的延迟差距，并发现 60% 的异常终止集中在一款 PC 还原解决方案上。我们也一并公开了自家代理的资源使用量。"
+    },
+    "zh-Hant": {
+      "title": "全面調查 536 台 PC，一款軟體佔了異常終止的 60%",
+      "excerpt": "本分析案例對某大學的 536 台 PC 進行了全面調查，以數據確認了舊款與新款 CPU 之間的延遲差距，並發現 60% 的異常終止集中在一款 PC 還原解決方案上。我們也一併公開了自家代理程式的資源使用量。"
+    },
+    "ja": {
+      "title": "PC 536 台の全数調査で、異常終了の 60% を占めていた一つのソフトウェア",
+      "excerpt": "ある大学の PC 536 台を全数調査し、旧型 CPU と最新 CPU の遅延の差を数値で確かめ、異常終了の 60% が一つの PC 復元ソリューションに集中していることを突き止めた分析事例。自社エージェントのリソース使用量もあわせて公開した。"
+    }
+  },
+  "wmi-overload-drm-process-polling-pc-latency": {
+    "en": {
+      "title": "56 Minutes of Daily Delay Across 100-Some PCs, Caused by DRM Software Flooding WMI",
+      "excerpt": "An analysis case in which we surveyed 108 PCs at one customer for 35 days, found an average of 56 minutes of work delay per day, and traced the WMI overload that accounted for about a third of it — confirming that DRM software was querying the process list every second."
+    },
+    "zh": {
+      "title": "百余台 PC 每天 56 分钟的延迟，原因是 DRM 软件导致的 WMI 过载",
+      "excerpt": "本分析案例对某客户的 108 台 PC 进行了为期 35 天的调查，发现平均每天 56 分钟的工作延迟，并追踪了其中约三分之一的 WMI 过载，确认是 DRM 软件以 1 秒间隔查询进程列表所致。"
+    },
+    "zh-Hant": {
+      "title": "百餘台 PC 每天 56 分鐘的延遲，原因是 DRM 軟體造成的 WMI 過載",
+      "excerpt": "本分析案例對某客戶的 108 台 PC 進行了為期 35 天的調查，發現平均每天 56 分鐘的工作延遲，並追蹤了其中約三分之一的 WMI 過載，確認是 DRM 軟體以 1 秒間隔查詢行程清單所致。"
+    },
+    "ja": {
+      "title": "PC 100 台余りが抱えた 1 日 56 分の遅延、原因は DRM ソフトウェアによる WMI の暴走",
+      "excerpt": "ある顧客の PC 108 台を 35 日間調査して 1 日平均 56 分の業務遅延を見つけ、そのうち約 3 分の 1 を占める WMI の過負荷を追跡した結果、DRM ソフトウェアが 1 秒間隔でプロセス一覧を照会していたことを確認した分析事例。"
+    }
+  },
+  "cloned-disk-image-duplicate-node-guid-mismatch": {
+    "en": {
+      "title": "27 PCs Installed from a Cloned Disk Image Showing Up as a Single Row in Manager",
+      "excerpt": "A case in which 27 PCs deployed from a cloned disk image appeared as just one node row in Manager, with the name and IP changing every few seconds. We found that the server's node identification logic could not tell apart PCs carrying a cloned ID, and added a guid comparison."
+    },
+    "zh": {
+      "title": "用克隆镜像安装的 27 台 PC 在管理器中只显示为一行的问题",
+      "excerpt": "通过克隆磁盘镜像部署的 27 台 PC 在管理器界面上只显示为一个节点，名称和 IP 每隔几秒就变一次。我们找到了服务器节点识别逻辑无法区分带有克隆 ID 的 PC 的原因，并加入了 guid 比对。"
+    },
+    "zh-Hant": {
+      "title": "以複製映像安裝的 27 台 PC 在管理員中只顯示為一列的問題",
+      "excerpt": "透過複製磁碟映像部署的 27 台 PC 在管理員畫面上只顯示為一個節點，名稱和 IP 每隔幾秒就變一次。我們找到了伺服器節點識別邏輯無法區分帶有複製 ID 的 PC 的原因，並加入了 guid 比對。"
+    },
+    "ja": {
+      "title": "複製イメージで入れた PC 27 台がマネージャーで 1 行に見える問題",
+      "excerpt": "ディスクイメージを複製して配布した PC 27 台が、マネージャー画面では 1 行のノードとしてしか見えず、名前と IP が数秒おきに変わり続けた事例。サーバーのノード識別ロジックが複製された ID を持つ PC を区別できなかった原因を突き止め、guid の照合を追加した。"
+    }
+  },
+  "tcp-syn-retransmission-latency-false-positive": {
+    "en": {
+      "title": "Losing Just One or Two SYN Packets Gets Flagged as a 'Slow Connection' — Separating Retransmission from Real Latency",
+      "excerpt": "How we used packet captures to confirm that the SLOW_SUCCESS symptom, which detected TCP connection time against a 3-second threshold, was in fact mixed up with SYN retransmission waits, and changed the criterion to the number of retransmissions."
+    },
+    "zh": {
+      "title": "只丢一两个 SYN 包就被判为“连接很慢”的问题 —— 区分重传与真实延迟",
+      "excerpt": "以 3 秒为基准检测 TCP 连接时间的 SLOW_SUCCESS 症状，实际上混入了 SYN 重传的等待时间。本文梳理了我们通过抓包确认这一点，并将判定标准改为重传次数的过程。"
+    },
+    "zh-Hant": {
+      "title": "只丟一兩個 SYN 封包就被判為「連線很慢」的問題 —— 區分重送與真實延遲",
+      "excerpt": "以 3 秒為基準偵測 TCP 連線時間的 SLOW_SUCCESS 症狀，實際上混入了 SYN 重送的等待時間。本文梳理了我們透過封包擷取確認這一點，並將判定標準改為重送次數的過程。"
+    },
+    "ja": {
+      "title": "SYN パケットが一つ二つ消えるだけで「接続が遅い」と判定される問題 — 再送と実際の遅延を切り分ける",
+      "excerpt": "TCP の接続時間を 3 秒基準で検知していた SLOW_SUCCESS 症状が、実際には SYN 再送の待ち時間と混ざっていたことをパケットキャプチャで確認し、判定基準を再送回数に変えた過程。"
+    }
   }
 }
