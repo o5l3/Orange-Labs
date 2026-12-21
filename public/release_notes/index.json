@@ -60,7 +60,7 @@
     ],
     "i18n": {
       "ko": {
-        "excerpt": "자주 여는 메뉴와 노드를 바로 여는 「즐겨찾기」와, 증상이 많이 발생한 제조사 · 제품 · 장비를 순위로 표시하는 「증상 요약」이 추가되었습니다. 엑셀 파일로 조직도를 만드는 「엑셀로 가져오기」와 업무 시간의 부하만 보는 부하 분석 「지정 구간」도 사용할 수 있습니다. 에이전트 관련 변경은 각 PC의 에이전트가 1.6.242.1216을 받아야 모두 적용됩니다.",
+        "excerpt": "자주 여는 메뉴와 노드를 바로 여는 「즐겨찾기」와, 증상이 많이 발생한 제조사 · 제품 · 장비를 순위로 표시하는 「증상 요약」이 추가되었습니다. 엑셀 파일로 조직도를 만드는 「엑셀로 가져오기」와 업무 시간의 부하만 보는 부하 분석 「지정 구간」도 사용할 수 있습니다.",
         "items": {
           "favorites": {
             "title": "자주 여는 메뉴와 노드를 「즐겨찾기」에 추가해 상단 메뉴 아래에서 바로 열기",
@@ -130,7 +130,7 @@
         }
       },
       "en": {
-        "excerpt": "This release adds Favorites, which opens the menus and nodes you use often, and Symptom summary, which ranks the vendors, products, and devices where symptoms occur most. You can also use Import from Excel, which builds the org chart from an Excel file, and Specified hours in Load Analysis, which shows load only for working hours. All agent-related changes take effect only after the agent on each PC receives 1.6.242.1216.",
+        "excerpt": "This release adds Favorites, which opens the menus and nodes you use often, and Symptom summary, which ranks the vendors, products, and devices where symptoms occur most. You can also use Import from Excel, which builds the org chart from an Excel file, and Specified hours in Load Analysis, which shows load only for working hours.",
         "items": {
           "favorites": {
             "title": "Add the menus and nodes you open often to Favorites and open them right below the top menu",
@@ -200,7 +200,7 @@
         }
       },
       "ja": {
-        "excerpt": "よく開くメニューとノードをすぐに開ける「お気に入り」と、症状が多く発生したメーカー · 製品 · 機器を順位で表示する「症状サマリー」を追加しました。Excel ファイルから組織図を作成する「Excel から取り込み」と、業務時間の負荷だけを確認する負荷分析の「指定区間」も使用できます。エージェント関連の変更は、各 PC のエージェントが 1.6.242.1216 を受け取るとすべて適用されます。",
+        "excerpt": "よく開くメニューとノードをすぐに開ける「お気に入り」と、症状が多く発生したメーカー · 製品 · 機器を順位で表示する「症状サマリー」を追加しました。Excel ファイルから組織図を作成する「Excel から取り込み」と、業務時間の負荷だけを確認する負荷分析の「指定区間」も使用できます。",
         "items": {
           "favorites": {
             "title": "よく開くメニューとノードを「お気に入り」に追加し、上部メニューのすぐ下から開く",
@@ -270,7 +270,7 @@
         }
       },
       "zh": {
-        "excerpt": "本次发布新增可直接打开常用菜单和节点的「收藏夹」，以及按排名显示症状多发的厂商 · 产品 · 设备的「症状摘要」。还可以使用通过 Excel 文件创建组织架构的「从 Excel 导入」，以及只查看工作时间负载的负载分析「指定区间」。与代理相关的变更需要各 PC 的代理接收 1.6.242.1216 后才会全部生效。",
+        "excerpt": "本次发布新增可直接打开常用菜单和节点的「收藏夹」，以及按排名显示症状多发的厂商 · 产品 · 设备的「症状摘要」。还可以使用通过 Excel 文件创建组织架构的「从 Excel 导入」，以及只查看工作时间负载的负载分析「指定区间」。",
         "items": {
           "favorites": {
             "title": "将常用菜单和节点添加到「收藏夹」，在顶部菜单下方直接打开",
@@ -340,7 +340,7 @@
         }
       },
       "zh-Hant": {
-        "excerpt": "本次發布新增可直接開啟常用選單與節點的「我的最愛」，以及依排名顯示症狀多發的廠商 · 產品 · 裝置的「症狀摘要」。也可以使用透過 Excel 檔案建立組織圖的「從 Excel 匯入」，以及只查看工作時間負載的負載分析「指定區間」。與代理程式相關的變更需要各 PC 的代理程式接收 1.6.242.1216 後才會全部生效。",
+        "excerpt": "本次發布新增可直接開啟常用選單與節點的「我的最愛」，以及依排名顯示症狀多發的廠商 · 產品 · 裝置的「症狀摘要」。也可以使用透過 Excel 檔案建立組織圖的「從 Excel 匯入」，以及只查看工作時間負載的負載分析「指定區間」。",
         "items": {
           "favorites": {
             "title": "將常用選單與節點加入「我的最愛」，在上方選單下方直接開啟",
