@@ -1459,8 +1459,8 @@
       {
         "category": "Dev Log",
         "categoryColor": "#8b5cf6",
-        "subject": "자연어 요청 하나로 부하·증상 리포트를 PDF·PPTX까지 뽑는 브리핑 기능 완성과 보안 점검 취약점 당일 차단, 매니저 GNB 즐겨찾기 신설 — 주간 리뷰 (2026-12-21)",
-        "content": "자연어 질의형 브리핑 자동화 전 구간 완성, v1 store 권한 상승·저장형 XSS 당일 차단, 매니저 GNB 즐겨찾기·최근 검색어 신설, 모니터링 「주간」 탭 신설을 다룬 Orange Labs 주간 개발 기록",
+        "subject": "Completing a Briefing Feature That Turns One Natural-Language Request into Load and Symptom Reports in PDF and PPTX, Same-Day Fixes for Security-Audit Vulnerabilities, and New Favorites in Manager's Global Navigation — Weekly Review (2026-12-21)",
+        "content": "Orange Labs weekly development log covering the end-to-end completion of natural-language briefing automation, same-day blocking of a v1 store privilege escalation and a stored XSS, new favorites and recent searches in Manager's global navigation bar, and a new Weekly tab in monitoring.",
         "readMinutes": "3",
         "createdAt": "2026.12.21",
         "md": "/tech_blog/md/weekly-review-2026-w52.md"
@@ -1468,8 +1468,8 @@
       {
         "category": "Report",
         "categoryColor": "#10b981",
-        "subject": "다른 프로그램의 화면 접근성 질의가 쌓여 브라우저 본체가 52GB까지 자란 사례",
-        "content": "한 고객사 PC에서 Edge 브라우저 본체의 커밋 메모리가 52.1GB까지 자라 시스템 전체 메모리를 고갈시킨 사례. 커널 VirtualAlloc 호출을 20분간 추적하고 msedge.dll을 역어셈블해, 보안 소프트웨어 nProtect가 접근성 API(UIA)로 반복 질의할 때마다 Edge 143 이하가 COM 객체를 만들고 해제하지 않는 Chromium 버그를 찾아낸 과정을 정리한다.",
+        "subject": "Another Program's Accessibility Queries Piled Up Until the Browser Process Grew to 52 GB",
+        "content": "A case at one customer in which the committed memory of the Edge browser process grew to 52.1 GB and exhausted system memory. We traced kernel VirtualAlloc calls for 20 minutes and disassembled msedge.dll, finding a Chromium bug in Edge 143 and earlier that creates COM objects and never releases them each time the security software nProtect queries it repeatedly through the accessibility API (UIA).",
         "readMinutes": "3",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/edge-accessibility-object-leak-uia-polling.md"
@@ -1477,8 +1477,8 @@
       {
         "category": "Report",
         "categoryColor": "#10b981",
-        "subject": "CPU는 2%인데 '심각'으로 뜬 PC, 원인은 보안 드라이버의 커널 메모리 누적",
-        "content": "CPU 사용률 2%대의 한가한 PC가 Orange 매니저 화면에서 '심각' 등급으로 표시된 사례. 비페이징 풀(커널 메모리)이 RAM의 40%를 넘으면 부하와 무관하게 심각으로 판정되는 기준을 추적해, 보안 소프트웨어 Genians Insights E의 드라이버가 커널 메모리를 해제하지 않고 누적시키는 것을 풀 태그 분석으로 찾아낸 과정을 정리한다.",
+        "subject": "A PC at 2% CPU Flagged as 'Critical' — Kernel Memory Piling Up in a Security Driver",
+        "content": "A case in which an idle PC at around 2% CPU usage was shown at the 'Critical' level on the Orange Manager screen. Tracing the rule that marks a PC critical regardless of load once nonpaged pool (kernel memory) exceeds 40% of RAM, we used pool tag analysis to find that the driver of the security software Genians Insights E was accumulating kernel memory without releasing it.",
         "readMinutes": "2",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/genians-driver-nonpaged-pool-exhaustion.md"
@@ -1486,8 +1486,8 @@
       {
         "category": "Guide",
         "categoryColor": "#3b82f6",
-        "subject": "MQTT 발행이 실패할 때 포인터를 두 번 해제해 에이전트가 힙 손상으로 죽던 문제",
-        "content": "QoS1·QoS2로 MQTT를 발행하는 도중 TLS 쓰기가 실패하면 같은 topic·payload 포인터가 두 번 해제돼 에이전트가 0xc0000374(힙 손상)로 종료되는 문제를, cdb 주입 재현과 Paho MQTT C 라이브러리 패치로 고친 과정을 정리한다. 패치가 나중에 조용히 사라지는 것을 막기 위해 패치 레벨 매크로로 빌드 자체를 실패시키는 안전장치도 함께 넣었다.",
+        "subject": "A Double Free on MQTT Publish Failure Was Killing the Agent with Heap Corruption",
+        "content": "When a TLS write failed in the middle of an MQTT publish at QoS 1 or QoS 2, the same topic and payload pointers were freed twice and the agent exited with 0xc0000374 (heap corruption). We walk through fixing it with a cdb-injected reproduction and a patch to the Paho MQTT C library, plus a safeguard that fails the build itself through a patch-level macro so the patch cannot quietly disappear later.",
         "readMinutes": "4",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/paho-mqtt-publish-failure-double-free.md"
@@ -2913,8 +2913,8 @@
       {
         "category": "Dev Log",
         "categoryColor": "#8b5cf6",
-        "subject": "자연어 요청 하나로 부하·증상 리포트를 PDF·PPTX까지 뽑는 브리핑 기능 완성과 보안 점검 취약점 당일 차단, 매니저 GNB 즐겨찾기 신설 — 주간 리뷰 (2026-12-21)",
-        "content": "자연어 질의형 브리핑 자동화 전 구간 완성, v1 store 권한 상승·저장형 XSS 당일 차단, 매니저 GNB 즐겨찾기·최근 검색어 신설, 모니터링 「주간」 탭 신설을 다룬 Orange Labs 주간 개발 기록",
+        "subject": "完成一句自然语言请求即可生成负载与症状报告（PDF·PPTX）的简报功能、安全检查漏洞当天封堵、管理器全局导航新增收藏 —— 周报（2026-12-21）",
+        "content": "Orange Labs 周度开发记录：自然语言查询式简报自动化全流程完成，v1 store 权限提升与存储型 XSS 当天封堵，管理器全局导航栏新增收藏与最近搜索，以及监控新增「每周」标签页。",
         "readMinutes": "3",
         "createdAt": "2026.12.21",
         "md": "/tech_blog/md/weekly-review-2026-w52.md"
@@ -2922,8 +2922,8 @@
       {
         "category": "Report",
         "categoryColor": "#10b981",
-        "subject": "다른 프로그램의 화면 접근성 질의가 쌓여 브라우저 본체가 52GB까지 자란 사례",
-        "content": "한 고객사 PC에서 Edge 브라우저 본체의 커밋 메모리가 52.1GB까지 자라 시스템 전체 메모리를 고갈시킨 사례. 커널 VirtualAlloc 호출을 20분간 추적하고 msedge.dll을 역어셈블해, 보안 소프트웨어 nProtect가 접근성 API(UIA)로 반복 질의할 때마다 Edge 143 이하가 COM 객체를 만들고 해제하지 않는 Chromium 버그를 찾아낸 과정을 정리한다.",
+        "subject": "其他程序的界面无障碍查询不断累积，使浏览器主进程膨胀到 52GB 的案例",
+        "content": "某客户 PC 上，Edge 浏览器主进程的提交内存增长到 52.1GB，耗尽了整个系统的内存。本文梳理了我们追踪内核 VirtualAlloc 调用 20 分钟并反汇编 msedge.dll，找出 Chromium 缺陷的过程：每当安全软件 nProtect 通过无障碍 API（UIA）反复查询时，Edge 143 及更早版本都会创建 COM 对象却不释放。",
         "readMinutes": "3",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/edge-accessibility-object-leak-uia-polling.md"
@@ -2931,8 +2931,8 @@
       {
         "category": "Report",
         "categoryColor": "#10b981",
-        "subject": "CPU는 2%인데 '심각'으로 뜬 PC, 원인은 보안 드라이버의 커널 메모리 누적",
-        "content": "CPU 사용률 2%대의 한가한 PC가 Orange 매니저 화면에서 '심각' 등급으로 표시된 사례. 비페이징 풀(커널 메모리)이 RAM의 40%를 넘으면 부하와 무관하게 심각으로 판정되는 기준을 추적해, 보안 소프트웨어 Genians Insights E의 드라이버가 커널 메모리를 해제하지 않고 누적시키는 것을 풀 태그 분석으로 찾아낸 과정을 정리한다.",
+        "subject": "CPU 只有 2% 却显示为“严重”的 PC，原因是安全驱动的内核内存不断累积",
+        "content": "一台 CPU 使用率仅 2% 左右的空闲 PC，在 Orange 管理器界面上被显示为“严重”等级。本文追踪了“非分页池（内核内存）超过 RAM 的 40% 时不论负载一律判定为严重”的标准，并梳理了通过池标签分析，发现安全软件 Genians Insights E 的驱动不释放内核内存而持续累积的过程。",
         "readMinutes": "2",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/genians-driver-nonpaged-pool-exhaustion.md"
@@ -2940,8 +2940,8 @@
       {
         "category": "Guide",
         "categoryColor": "#3b82f6",
-        "subject": "MQTT 발행이 실패할 때 포인터를 두 번 해제해 에이전트가 힙 손상으로 죽던 문제",
-        "content": "QoS1·QoS2로 MQTT를 발행하는 도중 TLS 쓰기가 실패하면 같은 topic·payload 포인터가 두 번 해제돼 에이전트가 0xc0000374(힙 손상)로 종료되는 문제를, cdb 주입 재현과 Paho MQTT C 라이브러리 패치로 고친 과정을 정리한다. 패치가 나중에 조용히 사라지는 것을 막기 위해 패치 레벨 매크로로 빌드 자체를 실패시키는 안전장치도 함께 넣었다.",
+        "subject": "MQTT 发布失败时指针被释放两次，代理因堆损坏而崩溃的问题",
+        "content": "以 QoS1、QoS2 发布 MQTT 的过程中若 TLS 写入失败，同一个 topic 与 payload 指针会被释放两次，导致代理以 0xc0000374（堆损坏）退出。本文梳理了通过 cdb 注入重现并修补 Paho MQTT C 库来解决的过程，并加入了借助补丁级别宏让构建本身失败的保护措施，防止补丁日后悄悄消失。",
         "readMinutes": "4",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/paho-mqtt-publish-failure-double-free.md"
@@ -4367,8 +4367,8 @@
       {
         "category": "Dev Log",
         "categoryColor": "#8b5cf6",
-        "subject": "자연어 요청 하나로 부하·증상 리포트를 PDF·PPTX까지 뽑는 브리핑 기능 완성과 보안 점검 취약점 당일 차단, 매니저 GNB 즐겨찾기 신설 — 주간 리뷰 (2026-12-21)",
-        "content": "자연어 질의형 브리핑 자동화 전 구간 완성, v1 store 권한 상승·저장형 XSS 당일 차단, 매니저 GNB 즐겨찾기·최근 검색어 신설, 모니터링 「주간」 탭 신설을 다룬 Orange Labs 주간 개발 기록",
+        "subject": "完成一句自然語言請求即可產生負載與症狀報告（PDF·PPTX）的簡報功能、安全檢查漏洞當天封堵、管理員全域導覽新增我的最愛 —— 週報（2026-12-21）",
+        "content": "Orange Labs 週度開發記錄：自然語言查詢式簡報自動化全流程完成，v1 store 權限提升與儲存型 XSS 當天封堵，管理員全域導覽列新增我的最愛與最近搜尋，以及監控新增「每週」分頁。",
         "readMinutes": "3",
         "createdAt": "2026.12.21",
         "md": "/tech_blog/md/weekly-review-2026-w52.md"
@@ -4376,8 +4376,8 @@
       {
         "category": "Report",
         "categoryColor": "#10b981",
-        "subject": "다른 프로그램의 화면 접근성 질의가 쌓여 브라우저 본체가 52GB까지 자란 사례",
-        "content": "한 고객사 PC에서 Edge 브라우저 본체의 커밋 메모리가 52.1GB까지 자라 시스템 전체 메모리를 고갈시킨 사례. 커널 VirtualAlloc 호출을 20분간 추적하고 msedge.dll을 역어셈블해, 보안 소프트웨어 nProtect가 접근성 API(UIA)로 반복 질의할 때마다 Edge 143 이하가 COM 객체를 만들고 해제하지 않는 Chromium 버그를 찾아낸 과정을 정리한다.",
+        "subject": "其他程式的畫面無障礙查詢不斷累積，使瀏覽器主行程膨脹到 52GB 的案例",
+        "content": "某客戶 PC 上，Edge 瀏覽器主行程的認可記憶體增長到 52.1GB，耗盡了整個系統的記憶體。本文梳理了我們追蹤核心 VirtualAlloc 呼叫 20 分鐘並反組譯 msedge.dll，找出 Chromium 缺陷的過程：每當安全軟體 nProtect 透過無障礙 API（UIA）反覆查詢時，Edge 143 及更早版本都會建立 COM 物件卻不釋放。",
         "readMinutes": "3",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/edge-accessibility-object-leak-uia-polling.md"
@@ -4385,8 +4385,8 @@
       {
         "category": "Report",
         "categoryColor": "#10b981",
-        "subject": "CPU는 2%인데 '심각'으로 뜬 PC, 원인은 보안 드라이버의 커널 메모리 누적",
-        "content": "CPU 사용률 2%대의 한가한 PC가 Orange 매니저 화면에서 '심각' 등급으로 표시된 사례. 비페이징 풀(커널 메모리)이 RAM의 40%를 넘으면 부하와 무관하게 심각으로 판정되는 기준을 추적해, 보안 소프트웨어 Genians Insights E의 드라이버가 커널 메모리를 해제하지 않고 누적시키는 것을 풀 태그 분석으로 찾아낸 과정을 정리한다.",
+        "subject": "CPU 只有 2% 卻顯示為「嚴重」的 PC，原因是安全驅動程式的核心記憶體不斷累積",
+        "content": "一台 CPU 使用率僅 2% 左右的閒置 PC，在 Orange 管理員畫面上被顯示為「嚴重」等級。本文追蹤了「非分頁集區（核心記憶體）超過 RAM 的 40% 時不論負載一律判定為嚴重」的標準，並梳理了透過集區標籤分析，發現安全軟體 Genians Insights E 的驅動程式不釋放核心記憶體而持續累積的過程。",
         "readMinutes": "2",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/genians-driver-nonpaged-pool-exhaustion.md"
@@ -4394,8 +4394,8 @@
       {
         "category": "Guide",
         "categoryColor": "#3b82f6",
-        "subject": "MQTT 발행이 실패할 때 포인터를 두 번 해제해 에이전트가 힙 손상으로 죽던 문제",
-        "content": "QoS1·QoS2로 MQTT를 발행하는 도중 TLS 쓰기가 실패하면 같은 topic·payload 포인터가 두 번 해제돼 에이전트가 0xc0000374(힙 손상)로 종료되는 문제를, cdb 주입 재현과 Paho MQTT C 라이브러리 패치로 고친 과정을 정리한다. 패치가 나중에 조용히 사라지는 것을 막기 위해 패치 레벨 매크로로 빌드 자체를 실패시키는 안전장치도 함께 넣었다.",
+        "subject": "MQTT 發佈失敗時指標被釋放兩次，代理程式因堆積損毀而當機的問題",
+        "content": "以 QoS1、QoS2 發佈 MQTT 的過程中若 TLS 寫入失敗，同一個 topic 與 payload 指標會被釋放兩次，導致代理程式以 0xc0000374（堆積損毀）結束。本文梳理了透過 cdb 注入重現並修補 Paho MQTT C 函式庫來解決的過程，並加入了藉助修補層級巨集讓建置本身失敗的保護措施，防止修補日後悄悄消失。",
         "readMinutes": "4",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/paho-mqtt-publish-failure-double-free.md"
@@ -5821,8 +5821,8 @@
       {
         "category": "Dev Log",
         "categoryColor": "#8b5cf6",
-        "subject": "자연어 요청 하나로 부하·증상 리포트를 PDF·PPTX까지 뽑는 브리핑 기능 완성과 보안 점검 취약점 당일 차단, 매니저 GNB 즐겨찾기 신설 — 주간 리뷰 (2026-12-21)",
-        "content": "자연어 질의형 브리핑 자동화 전 구간 완성, v1 store 권한 상승·저장형 XSS 당일 차단, 매니저 GNB 즐겨찾기·최근 검색어 신설, 모니터링 「주간」 탭 신설을 다룬 Orange Labs 주간 개발 기록",
+        "subject": "自然言語の依頼一つで負荷・症状レポートを PDF・PPTX まで出力するブリーフィング機能の完成とセキュリティ点検の脆弱性の即日遮断、マネージャー GNB のお気に入り新設 — 週次レビュー（2026-12-21）",
+        "content": "自然言語で問い合わせるブリーフィング自動化の全工程の完成、v1 store の権限昇格と格納型 XSS の即日遮断、マネージャーのグローバルナビゲーションへのお気に入り・最近の検索語の新設、モニタリングの「週間」タブの新設を扱った Orange Labs の週次開発記録。",
         "readMinutes": "3",
         "createdAt": "2026.12.21",
         "md": "/tech_blog/md/weekly-review-2026-w52.md"
@@ -5830,8 +5830,8 @@
       {
         "category": "Report",
         "categoryColor": "#10b981",
-        "subject": "다른 프로그램의 화면 접근성 질의가 쌓여 브라우저 본체가 52GB까지 자란 사례",
-        "content": "한 고객사 PC에서 Edge 브라우저 본체의 커밋 메모리가 52.1GB까지 자라 시스템 전체 메모리를 고갈시킨 사례. 커널 VirtualAlloc 호출을 20분간 추적하고 msedge.dll을 역어셈블해, 보안 소프트웨어 nProtect가 접근성 API(UIA)로 반복 질의할 때마다 Edge 143 이하가 COM 객체를 만들고 해제하지 않는 Chromium 버그를 찾아낸 과정을 정리한다.",
+        "subject": "別のプログラムの画面アクセシビリティ照会が積み重なり、ブラウザー本体が 52GB まで膨らんだ事例",
+        "content": "ある顧客の PC で、Edge ブラウザー本体のコミットメモリが 52.1GB まで膨らみ、システム全体のメモリを使い果たした事例。カーネルの VirtualAlloc 呼び出しを 20 分間追跡し msedge.dll を逆アセンブルして、セキュリティソフト nProtect がアクセシビリティ API（UIA）で繰り返し照会するたびに、Edge 143 以前が COM オブジェクトを作って解放しない Chromium のバグを突き止めた過程を整理する。",
         "readMinutes": "3",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/edge-accessibility-object-leak-uia-polling.md"
@@ -5839,8 +5839,8 @@
       {
         "category": "Report",
         "categoryColor": "#10b981",
-        "subject": "CPU는 2%인데 '심각'으로 뜬 PC, 원인은 보안 드라이버의 커널 메모리 누적",
-        "content": "CPU 사용률 2%대의 한가한 PC가 Orange 매니저 화면에서 '심각' 등급으로 표시된 사례. 비페이징 풀(커널 메모리)이 RAM의 40%를 넘으면 부하와 무관하게 심각으로 판정되는 기준을 추적해, 보안 소프트웨어 Genians Insights E의 드라이버가 커널 메모리를 해제하지 않고 누적시키는 것을 풀 태그 분석으로 찾아낸 과정을 정리한다.",
+        "subject": "CPU 2% なのに「深刻」と表示された PC、原因はセキュリティドライバーのカーネルメモリ蓄積",
+        "content": "CPU 使用率 2% 台の暇な PC が、Orange マネージャー画面で「深刻」レベルとして表示された事例。非ページプール（カーネルメモリ）が RAM の 40% を超えると負荷に関係なく深刻と判定される基準を追い、プールタグ分析によって、セキュリティソフト Genians Insights E のドライバーがカーネルメモリを解放せずに蓄積させていることを突き止めた過程を整理する。",
         "readMinutes": "2",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/genians-driver-nonpaged-pool-exhaustion.md"
@@ -5848,8 +5848,8 @@
       {
         "category": "Guide",
         "categoryColor": "#3b82f6",
-        "subject": "MQTT 발행이 실패할 때 포인터를 두 번 해제해 에이전트가 힙 손상으로 죽던 문제",
-        "content": "QoS1·QoS2로 MQTT를 발행하는 도중 TLS 쓰기가 실패하면 같은 topic·payload 포인터가 두 번 해제돼 에이전트가 0xc0000374(힙 손상)로 종료되는 문제를, cdb 주입 재현과 Paho MQTT C 라이브러리 패치로 고친 과정을 정리한다. 패치가 나중에 조용히 사라지는 것을 막기 위해 패치 레벨 매크로로 빌드 자체를 실패시키는 안전장치도 함께 넣었다.",
+        "subject": "MQTT の発行に失敗するとポインターを二重解放し、エージェントがヒープ破損で落ちていた問題",
+        "content": "QoS1・QoS2 で MQTT を発行している途中で TLS の書き込みに失敗すると、同じ topic・payload のポインターが二重に解放され、エージェントが 0xc0000374（ヒープ破損）で終了する問題を、cdb による注入再現と Paho MQTT C ライブラリのパッチで直した過程を整理する。パッチが後で静かに消えるのを防ぐため、パッチレベルのマクロでビルドそのものを失敗させる安全装置も入れた。",
         "readMinutes": "4",
         "createdAt": "2026.12.18",
         "md": "/tech_blog/md/paho-mqtt-publish-failure-double-free.md"
