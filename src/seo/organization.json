@@ -2,6 +2,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "{{SITE_URL}}/#organization",
     "name": "OrangeLabs",
     "alternateName": ["오렌지랩스", "오렌지랩스(주)", "Orange Labs", "オレンジラボ", "橙实验室"],
     "description": "오렌지랩스(OrangeLabs)는 엔드포인트 성능·장애관리 솔루션 Orange The Client를 개발하는 기업입니다.",
@@ -49,9 +50,13 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "{{SITE_URL}}/#website",
     "name": "OrangeLabs",
     "alternateName": "오렌지랩스",
     "url": "{{SITE_URL}}/",
-    "inLanguage": ["ko", "en", "ja", "zh-Hans", "zh-Hant"]
+    "inLanguage": ["ko", "en", "ja", "zh-Hans", "zh-Hant"],
+    "publisher": {
+      "@id": "{{SITE_URL}}/#organization"
+    }
   }
 ]

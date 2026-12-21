@@ -3,7 +3,9 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/Markdown';
 import Seo from '../../components/Seo';
-import { SITE_NAME, SITE_URL, absoluteUrl } from '../../seo/site';
+import { SITE_NAME, SITE_URL, ORG_ID, absoluteUrl } from '../../seo/site';
+import { breadcrumbLd } from '../../seo/breadcrumb';
+import { DEFAULT_LANG, localeOf } from '../../i18n/locales';
 import {
   formatDate,
   getSlugFromMd,
@@ -112,26 +114,41 @@ export default function TechBlogContent() {
             publishedTime: toIsoDate(currentPost.createdAt),
             section: currentPost.category,
           }}
-          jsonLd={{
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
-            headline: currentPost.subject,
-            description: currentPost.content,
-            datePublished: toIsoDate(currentPost.createdAt),
-            articleSection: currentPost.category,
-            inLanguage: lang,
-            mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(postPath) },
-            author: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
-            publisher: {
-              '@type': 'Organization',
-              name: SITE_NAME,
-              url: `${SITE_URL}/`,
-              logo: {
-                '@type': 'ImageObject',
-                url: `${SITE_URL}/images/orangelabs_mark_logo.png`,
+          jsonLd={[
+            {
+              '@context': 'https://schema.org',
+              '@type': 'BlogPosting',
+              headline: currentPost.subject,
+              description: currentPost.content,
+              datePublished: toIsoDate(currentPost.createdAt),
+              articleSection: currentPost.category,
+              inLanguage: lang,
+              mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(postPath) },
+              author: {
+                '@type': 'Organization',
+                '@id': ORG_ID,
+                name: SITE_NAME,
+                url: `${SITE_URL}/`,
+              },
+              publisher: {
+                '@type': 'Organization',
+                '@id': ORG_ID,
+                name: SITE_NAME,
+                url: `${SITE_URL}/`,
+                logo: {
+                  '@type': 'ImageObject',
+                  url: `${SITE_URL}/images/orangelabs_mark_logo.png`,
+                },
               },
             },
-          }}
+            // 검색 결과 주소 줄: 오렌지랩스 › 기술 블로그 › 글 제목.
+            // 블로그 글은 언어판이 없어 canonical처럼 기본 언어 주소를 쓴다.
+            breadcrumbLd([
+              { name: localeOf(DEFAULT_LANG).brandName, path: '/' },
+              { name: t('seo.techBlog.title'), path: '/resources/tech-blog' },
+              { name: currentPost.subject, path: postPath },
+            ]),
+          ]}
         />
       )}
 

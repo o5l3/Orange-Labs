@@ -12,6 +12,13 @@ export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.orangelab
 export const SITE_NAME = 'OrangeLabs';
 
 /**
+ * 회사 엔티티의 고유 ID. src/seo/organization.json 의 Organization 에 같은 값이
+ * 붙어 있다. 블로그 글·릴리즈 노트·제품 정보의 발행 주체(publisher)가 모두 이 ID를
+ * 가리키게 해서, 구글이 160편 가까운 글을 한 회사의 것으로 묶어 보게 한다.
+ */
+export const ORG_ID = `${SITE_URL}/#organization`;
+
+/**
  * 타이틀 접미사. 국문 브랜드명('오렌지랩스') 검색에서도 잡히도록
  * 한국어에서는 국·영문을 함께 노출한다.
  *

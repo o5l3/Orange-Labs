@@ -604,6 +604,36 @@ function writePage(routePath, meta) {
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 }
 
+/*
+ * 구조화 데이터. src/seo/breadcrumb.ts · src/components/RouteSeo.tsx ·
+ * 블로그/릴리즈 노트 페이지 컴포넌트가 런타임에 넣는 것과 같은 모양이다.
+ * 사전 렌더링 쪽은 data-seo-static 으로 나가 main.tsx 가 걷어내고 React 쪽이
+ * 다시 넣는다 — 구글은 JS 실행 뒤 화면을, JS를 안 쓰는 크롤러는 이쪽을 본다.
+ */
+const ORG_ID = `${SITE_URL}/#organization`;
+const brandNameOf = (lang) => (LANGS.find((l) => l.code === lang) ?? baseLocaleEntry).brandName;
+const PUBLISHER = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/orangelabs_mark_logo.png` },
+};
+
+/** crumbs: [{ name, path }] — path 는 언어 접두어까지 붙은 최종 경로 */
+function breadcrumbLd(crumbs) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: absUrl(c.path),
+    })),
+  };
+}
+
 const withBrand = (title, lang) => {
   const { brandSuffix } = LANGS.find((l) => l.code === lang) ?? baseLocaleEntry;
   return title.includes(SITE_NAME) ? title : `${title} | ${brandSuffix}`;
@@ -698,7 +728,15 @@ for (const { code: lang } of LANGS) {
       type: 'website',
       links: links[route.path],
       nav,
-      jsonLd: route.path === '/' ? orgJsonLd : undefined,
+      jsonLd:
+        route.path === '/'
+          ? orgJsonLd
+          : JSON.stringify([
+              breadcrumbLd([
+                { name: brandNameOf(lang), path: localizedPath('/', lang) },
+                { name: entry.title, path: localizedPath(route.path, lang) },
+              ]),
+            ]),
     });
   }
 
@@ -713,6 +751,16 @@ for (const { code: lang } of LANGS) {
       type: 'article',
       lastmod: release.lastmod,
       nav,
+      jsonLd: JSON.stringify([
+        breadcrumbLd([
+          { name: brandNameOf(lang), path: localizedPath('/', lang) },
+          {
+            name: seo.releaseNotes?.title ?? releaseTitle,
+            path: localizedPath('/resources/release-notes', lang),
+          },
+          { name: release.title, path: localizedPath(release.path, lang) },
+        ]),
+      ]),
       body:
         lang === BASE_LANG
           ? release.body
@@ -740,6 +788,25 @@ for (const post of posts) {
     lastmod: post.lastmod,
     section: post.section,
     nav,
+    jsonLd: JSON.stringify([
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.description,
+        datePublished: post.lastmod,
+        articleSection: post.section,
+        inLanguage: BASE_LANG,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': absUrl(post.path) },
+        author: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+        publisher: PUBLISHER,
+      },
+      breadcrumbLd([
+        { name: brandNameOf(BASE_LANG), path: '/' },
+        { name: localeText[BASE_LANG].seo.techBlog.title, path: '/resources/tech-blog' },
+        { name: post.title, path: post.path },
+      ]),
+    ]),
     body: renderMarkdownBody(`/tech_blog/md/${post.slug}.md`),
   });
 }

@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import Seo from './Seo';
 import { organizationJsonLd } from '../seo/organization';
 import routes from '../seo/routes.json';
-import { SITE_URL, SITE_NAME, absoluteUrl } from '../seo/site';
+import { SITE_NAME, ORG_ID, absoluteUrl } from '../seo/site';
+import { breadcrumbLd } from '../seo/breadcrumb';
+import { localeOf, localizedPath, splitLangPath } from '../i18n/locales';
 
 /** 블로그 글·릴리즈 노트 상세는 각 데이터를 가진 페이지 컴포넌트가 직접 Seo를 렌더링한다. */
 const DETAIL_PATH = /^\/resources\/(tech-blog|release-notes)\/[^/]+$/;
@@ -18,7 +20,23 @@ export default function RouteSeo() {
   const { pathname } = useLocation();
   const { t } = useTranslation();
 
-  const path = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  /*
+   * 언어 접두어(/en, /ja …)를 떼고 기준 경로로 라우트를 찾는다.
+   *
+   * 언어별 URL을 도입하면서 이걸 빠뜨려, /en/pricing 같은 비한국어 페이지가
+   * 전부 라우트 목록에서 못 찾혀 "페이지 없음 + noindex"로 렌더링됐다.
+   * 사전 렌더링 HTML은 정상이었지만 구글은 JS 실행 뒤의 화면을 색인하므로
+   * 비한국어 페이지 104개가 색인 거부 신호를 내고 있었다(2026-11-10 ~ 12-21).
+   */
+  const { lang, basePath } = splitLangPath(pathname);
+  const path = basePath === '/' ? '/' : basePath.replace(/\/+$/, '');
+  const here = absoluteUrl(localizedPath(path, lang));
+  const publisher = {
+    '@type': 'Organization',
+    '@id': ORG_ID,
+    name: SITE_NAME,
+    url: absoluteUrl('/'),
+  };
 
   if (DETAIL_PATH.test(path)) return null;
 
@@ -31,19 +49,12 @@ export default function RouteSeo() {
     jsonLd.push(...organizationJsonLd);
   } else {
     // 홈 외의 페이지는 "홈 > 현재 페이지" 2단 브레드크럼을 노출한다.
-    jsonLd.push({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: t(`seo.${route.key}.title`),
-          item: absoluteUrl(path),
-        },
-      ],
-    });
+    jsonLd.push(
+      breadcrumbLd([
+        { name: localeOf(lang).brandName, path: localizedPath('/', lang) },
+        { name: t(`seo.${route.key}.title`), path: localizedPath(path, lang) },
+      ]),
+    );
   }
 
   if (route.key === 'otc') {
@@ -54,8 +65,8 @@ export default function RouteSeo() {
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Windows',
       description: t('seo.otc.description'),
-      url: absoluteUrl(path),
-      publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+      url: here,
+      publisher,
     });
   }
 
@@ -77,8 +88,8 @@ export default function RouteSeo() {
       '@type': 'Blog',
       name: t('seo.techBlog.title'),
       description: t('seo.techBlog.description'),
-      url: absoluteUrl(path),
-      publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+      url: here,
+      publisher,
     });
   }
 

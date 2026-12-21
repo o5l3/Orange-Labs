@@ -3,9 +3,10 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Markdown from '../../components/Markdown';
 import Seo from '../../components/Seo';
-import { SITE_NAME, SITE_URL, absoluteUrl } from '../../seo/site';
+import { SITE_NAME, SITE_URL, ORG_ID, absoluteUrl } from '../../seo/site';
+import { breadcrumbLd } from '../../seo/breadcrumb';
 import { formatDate } from '../../i18n/date';
-import { localizedPath } from '../../i18n/locales';
+import { localeOf, localizedPath } from '../../i18n/locales';
 import { INDEX_URL, KIND_STYLE, pickText, type Release } from './releaseNoteData';
 
 export default function ReleaseNoteContent() {
@@ -55,28 +56,46 @@ export default function ReleaseNoteContent() {
           path={notePath}
           type="article"
           article={{ publishedTime: release.date }}
-          jsonLd={{
-            '@context': 'https://schema.org',
-            '@type': 'TechArticle',
-            headline: `${release.version} ${t('releaseNotes.title')}`,
-            description: text.excerpt,
-            datePublished: release.date,
-            inLanguage: i18n.language,
-            mainEntityOfPage: {
-              '@type': 'WebPage',
-              '@id': absoluteUrl(localizedPath(notePath, i18n.language)),
-            },
-            about: { '@type': 'SoftwareApplication', name: 'Orange The Client' },
-            publisher: {
-              '@type': 'Organization',
-              name: SITE_NAME,
-              url: `${SITE_URL}/`,
-              logo: {
-                '@type': 'ImageObject',
-                url: `${SITE_URL}/images/orangelabs_mark_logo.png`,
+          jsonLd={[
+            {
+              '@context': 'https://schema.org',
+              '@type': 'TechArticle',
+              headline: `${release.version} ${t('releaseNotes.title')}`,
+              description: text.excerpt,
+              datePublished: release.date,
+              inLanguage: i18n.language,
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': absoluteUrl(localizedPath(notePath, i18n.language)),
+              },
+              about: { '@type': 'SoftwareApplication', name: 'Orange The Client' },
+              publisher: {
+                '@type': 'Organization',
+                '@id': ORG_ID,
+                name: SITE_NAME,
+                url: `${SITE_URL}/`,
+                logo: {
+                  '@type': 'ImageObject',
+                  url: `${SITE_URL}/images/orangelabs_mark_logo.png`,
+                },
               },
             },
-          }}
+            // 검색 결과 주소 줄: 오렌지랩스 › 릴리즈 노트 › 버전
+            breadcrumbLd([
+              {
+                name: localeOf(i18n.language).brandName,
+                path: localizedPath('/', i18n.language),
+              },
+              {
+                name: t('seo.releaseNotes.title'),
+                path: localizedPath('/resources/release-notes', i18n.language),
+              },
+              {
+                name: `${release.version} ${t('releaseNotes.title')}`,
+                path: localizedPath(notePath, i18n.language),
+              },
+            ]),
+          ]}
         />
       )}
 
@@ -94,7 +113,14 @@ export default function ReleaseNoteContent() {
         }}
         onClick={() => navigate('/resources/release-notes')}
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="M19 12H5M12 5l-7 7 7 7" />
         </svg>
         {t('releaseNotes.back')}

@@ -8,6 +8,7 @@ export interface LocaleEntry {
   ogLocale: string;
   dataKey: string;
   brandSuffix: string;
+  brandName: string;
 }
 
 export const LOCALES: LocaleEntry[] = localeConfig.languages;
