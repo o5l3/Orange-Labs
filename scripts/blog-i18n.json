@@ -2896,5 +2896,113 @@
       "title": "MQTT の発行に失敗するとポインターを二重解放し、エージェントがヒープ破損で落ちていた問題",
       "excerpt": "QoS1・QoS2 で MQTT を発行している途中で TLS の書き込みに失敗すると、同じ topic・payload のポインターが二重に解放され、エージェントが 0xc0000374（ヒープ破損）で終了する問題を、cdb による注入再現と Paho MQTT C ライブラリのパッチで直した過程を整理する。パッチが後で静かに消えるのを防ぐため、パッチレベルのマクロでビルドそのものを失敗させる安全装置も入れた。"
     }
+  },
+  "crash-dump-root-cause-three-misattribution-patterns": {
+    "en": {
+      "title": "Three Patterns of Root-Cause Misattribution Found by Checking 461 Crash Dumps Against Human Analysis",
+      "excerpt": "We compared the analyzer's root-cause verdicts with 461 dumps analyzed by people. Three cases are traced down to their code locations: blaming the exe that terminated even when a more suspicious module exists, blaming a hooking DLL that only forwarded the call, and blaming the terminated program without noticing that another thread had revoked execute permission."
+    },
+    "zh": {
+      "title": "将 461 个程序异常终止转储与人工分析对照，发现的 3 种根因误判模式",
+      "excerpt": "将分析器给出的根因判定与人工分析的 461 个转储进行了比较。整理了三种情况并定位到代码位置：明明有更可疑的模块却把终止的 exe 记为原因；把只转发了调用的钩子 DLL 记为原因；不知道其他线程撤销了执行权限而把终止的程序记为原因。"
+    },
+    "zh-Hant": {
+      "title": "將 461 個程式異常終止傾印與人工分析對照，發現的 3 種根因誤判模式",
+      "excerpt": "將分析器給出的根因判定與人工分析的 461 個傾印進行了比較。整理了三種情況並定位到程式碼位置：明明有更可疑的模組卻把終止的 exe 記為原因；把只轉發了呼叫的掛鉤 DLL 記為原因；不知道其他執行緒撤銷了執行權限而把終止的程式記為原因。"
+    },
+    "ja": {
+      "title": "異常終了ダンプ 461 件を人による分析と突き合わせて見つけた原因誤判定の 3 パターン",
+      "excerpt": "アナライザーが出した原因判定を、人が分析した 461 件のダンプと比較した。より疑わしいモジュールがあるのに終了した exe を原因とするケース、呼び出しを中継しただけのフック DLL を原因とするケース、別スレッドが実行権限を外したことに気づかず終了したプログラムを原因とするケース — この 3 つをコード位置まで特定して整理した。"
+    }
+  },
+  "memory-management-bugcheck-page-owner-file-hardware-70-percent": {
+    "en": {
+      "title": "Replacing ntoskrnl.exe as the Default Culprit in Memory Management Blue Screens (0x1A) with the Actual File Behind the Faulting Page",
+      "excerpt": "For 0x1A (MEMORY_MANAGEMENT) blue screens, the analyzer always named ntoskrnl.exe as the cause, and the symptom text came with an unfounded \"70% hardware\" claim. We confirmed by measurement that following the problem page left in the dump from the bugcheck arguments to the MMPFN and then to the file reveals the actual file the page belongs to."
+    },
+    "zh": {
+      "title": "内存管理蓝屏（0x1A）中原本只记 ntoskrnl.exe 为原因，改为问题页面所属的实际文件",
+      "excerpt": "在 0x1A（MEMORY_MANAGEMENT）蓝屏中，分析器总是把 ntoskrnl.exe 记为原因，症状说明里还附带毫无依据的「硬件 70%」。通过实测确认：沿着转储中留下的问题页面，按错误检查参数 → MMPFN → 文件的顺序追踪，就能找到该页面所属的实际文件。"
+    },
+    "zh-Hant": {
+      "title": "記憶體管理藍色畫面（0x1A）中原本只記 ntoskrnl.exe 為原因，改為問題頁面所屬的實際檔案",
+      "excerpt": "在 0x1A（MEMORY_MANAGEMENT）藍色畫面中，分析器總是把 ntoskrnl.exe 記為原因，症狀說明裡還附帶毫無根據的「硬體 70%」。透過實測確認：沿著傾印中留下的問題頁面，依錯誤檢查參數 → MMPFN → 檔案的順序追蹤，就能找到該頁面所屬的實際檔案。"
+    },
+    "ja": {
+      "title": "メモリ管理のブルースクリーン（0x1A）で ntoskrnl.exe だけを原因としていたのを、問題ページの実際のファイルに置き換える",
+      "excerpt": "0x1A（MEMORY_MANAGEMENT）のブルースクリーンでは、アナライザーは常に ntoskrnl.exe を原因とし、症状の説明には根拠のない「ハードウェア 70%」が付いていた。ダンプに残った問題ページをバグチェック引数から MMPFN、ファイルの順にたどれば、そのページが属する実際のファイルを特定できることを実測で確認した。"
+    }
+  },
+  "combase-table-coverage-decay-measurement": {
+    "en": {
+      "title": "Measuring the Drop Since October in the Dump Analyzer's Built-In Table Hit Rates for COM Callers and OS Function Names",
+      "excerpt": "The ServerCall vtable table, which reads the COM caller PID without symbols, had not been updated since 10-07, and measurements across six customer sites and two of our own servers confirmed that the combase hit rate for the last 30 days of dumps had fallen. We also extracted the list of missing keys to add to the table."
+    },
+    "zh": {
+      "title": "实测转储分析器内置表的 COM 调用方·OS 函数名命中率自 10 月起下降",
+      "excerpt": "用于在无符号情况下读取 COM 调用方 PID 的 ServerCall vtable 表自 10-07 起未再更新，通过 6 家客户与 2 台自有服务器的实测，确认近 30 天转储的 combase 命中率有所下降。还整理出了需要补入表中的缺失键列表。"
+    },
+    "zh-Hant": {
+      "title": "實測傾印分析器內建表的 COM 呼叫端·OS 函式名稱命中率自 10 月起下降",
+      "excerpt": "用於在無符號情況下讀取 COM 呼叫端 PID 的 ServerCall vtable 表自 10-07 起未再更新，透過 6 家客戶與 2 台自有伺服器的實測，確認近 30 天傾印的 combase 命中率有所下降。還整理出了需要補入表中的缺失鍵清單。"
+    },
+    "ja": {
+      "title": "ダンプアナライザー内蔵テーブルの COM 呼び出し元・OS 関数名の的中率が 10 月以降下がったことを実測する",
+      "excerpt": "シンボルなしで COM 呼び出し元の PID を読む ServerCall vtable テーブルが 10-07 以降更新されておらず、直近 30 日のダンプで combase の的中率が下がっていることを、顧客 6 社・自社サーバー 2 台の実測で確認した。テーブルに追加すべき欠落キーの一覧まで抽出した。"
+    }
+  },
+  "tray-thread-wait-timeout-crt-exit-race-no-dump": {
+    "en": {
+      "title": "When orange.user.exe Waits More Than 3 Seconds for Its Tray Thread at Exit, Shutdown Races CRT Exit, Throws an Exception, and Leaves No Dump",
+      "excerpt": "Two exceptions occurred while orange.user.exe was exiting after a service stop command, yet no dump was left behind. We confirmed that CUser2::Run waits only 3 seconds for the tray thread before moving on to destructors and CRT exit, so this deadline expired before the IPC thread's own 3-second wait finished and the two overlapped, and that the exception handler writes the dump last."
+    },
+    "zh": {
+      "title": "orange.user.exe 退出时等待托盘线程超过 3 秒，就会与 CRT 退出重叠引发异常，且不留转储",
+      "excerpt": "服务停止命令之后，orange.user.exe 在退出过程中发生了 2 次异常，但没有留下转储文件。确认了两点：CUser2::Run 只等待托盘线程 3 秒就转入析构函数与 CRT 退出，这一时限早于 IPC 线程的 3 秒等待结束，两者因此重叠；以及异常处理程序把写转储放在了最后。"
+    },
+    "zh-Hant": {
+      "title": "orange.user.exe 結束時等待系統匣執行緒超過 3 秒，就會與 CRT 結束重疊引發例外，且不留傾印",
+      "excerpt": "服務停止命令之後，orange.user.exe 在結束過程中發生了 2 次例外，但沒有留下傾印檔案。確認了兩點：CUser2::Run 只等待系統匣執行緒 3 秒就轉入解構函式與 CRT 結束，這一時限早於 IPC 執行緒的 3 秒等待結束，兩者因此重疊；以及例外處理常式把寫入傾印放在了最後。"
+    },
+    "ja": {
+      "title": "orange.user.exe の終了時にトレイスレッドの待機が 3 秒を超えると CRT の終了と重なって例外が発生し、ダンプも残らない",
+      "excerpt": "サービス停止コマンドの後、orange.user.exe が終了する過程で例外が 2 件発生したが、ダンプファイルは残っていなかった。CUser2::Run がトレイスレッドを 3 秒だけ待ってデストラクター・CRT 終了へ進む構造が、IPC スレッドの 3 秒待機より先に期限を迎えて重なったことと、例外ハンドラーがダンプを最後に書く順序であることを併せて確認した。"
+    }
+  },
+  "ghidra-general-purpose-crash-analyst": {
+    "en": {
+      "title": "Deriving Crash Causes and Remedies from Just a Dump and an exe — General-Purpose Ghidra Analysis Tools Instead of Per-Case Rules",
+      "excerpt": "Work to turn our AI analysis agent into an analyst that takes customer evidence (dumps and executables) and produces the crash cause and remedies. Rather than hard-coding rules for each case, it solves them with general-purpose Ghidra tool components such as stack reconstruction, decompilation and exception-handling tracing, plus a common analysis procedure."
+    },
+    "zh": {
+      "title": "仅凭转储与 exe 给出崩溃原因与对策 —— 以通用 Ghidra 分析组件取代逐案规则",
+      "excerpt": "让我们的 AI 分析助手成为能接收客户证据（转储·exe）并给出崩溃原因与对策的分析员。不为每个案例硬编码规则，而是通过栈恢复、反编译、异常处理追踪等通用 Ghidra 工具组件与统一的分析流程来解决。"
+    },
+    "zh-Hant": {
+      "title": "僅憑傾印與 exe 給出當機原因與對策 —— 以通用 Ghidra 分析元件取代逐案規則",
+      "excerpt": "讓我們的 AI 分析助理成為能接收客戶證據（傾印·exe）並給出當機原因與對策的分析員。不為每個案例寫死規則，而是透過堆疊還原、反編譯、例外處理追蹤等通用 Ghidra 工具元件與統一的分析流程來解決。"
+    },
+    "ja": {
+      "title": "ダンプと exe だけでクラッシュの原因と対策を出させる — 事例別ルールの代わりに汎用 Ghidra 分析部品",
+      "excerpt": "社内の AI 分析エージェントを、顧客のエビデンス（ダンプ・exe）を受け取ってクラッシュの原因と対策まで出すアナリストにする作業。事例ごとにルールをハードコードせず、スタック復元・逆コンパイル・例外処理の追跡といった汎用 Ghidra ツール部品と共通の分析手順で解かせた。"
+    }
+  },
+  "icon-mapping-seh-in-page-error-crash": {
+    "en": {
+      "title": "orange.exe Crashes with c0000006 While Reading a Memory-Mapped File on a USB External Disk with Bad Blocks to Extract Its Icon",
+      "excerpt": "On a node at a university, orange.exe terminated with c0000006 (IN_PAGE_ERROR). A USB external disk with bad blocks was attached to that PC, and the crash came from code that memory-mapped a file on that disk to read its icon. This record uses the dump to pin down mapped-read code that had only C++ try/catch and no SEH."
+    },
+    "zh": {
+      "title": "为提取图标而映射读取带坏块的 USB 外接硬盘上的文件时，orange.exe 以 c0000006 崩溃",
+      "excerpt": "某大学的一个节点上，orange.exe 以 c0000006（IN_PAGE_ERROR）终止。该 PC 上接有一块带坏块的 USB 外接硬盘，崩溃发生在为提取图标而映射读取该硬盘上文件的代码中。本文记录了如何通过转储确认这段只有 C++ try/catch、没有 SEH 的映射读取代码就是原因。"
+    },
+    "zh-Hant": {
+      "title": "為擷取圖示而映射讀取帶壞軌的 USB 外接硬碟上的檔案時，orange.exe 以 c0000006 當機",
+      "excerpt": "某大學的一個節點上，orange.exe 以 c0000006（IN_PAGE_ERROR）結束。該 PC 上接有一顆帶壞軌的 USB 外接硬碟，當機發生在為擷取圖示而映射讀取該硬碟上檔案的程式碼中。本文記錄了如何透過傾印確認這段只有 C++ try/catch、沒有 SEH 的映射讀取程式碼就是原因。"
+    },
+    "ja": {
+      "title": "不良ブロックのある USB 外付けディスクのファイルをアイコン取得のためマッピングして読む途中で orange.exe が c0000006 で落ちる",
+      "excerpt": "ある大学のノードで orange.exe が c0000006（IN_PAGE_ERROR）で終了した。その PC には不良ブロックのある USB 外付けディスクが接続されており、クラッシュはそのディスク上のファイルをアイコン取得のためにマッピングして読むコードで起きていた。SEH がなく C++ の try/catch だけだったマッピング読み取りコードを、ダンプで確定した記録。"
+    }
   }
 }
