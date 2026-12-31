@@ -1,0 +1,296 @@
+{
+  "version": "1.6.242.1231",
+  "slug": "1.6.242.1231",
+  "date": "2026-12-31",
+  "pdf": "release-notes.pdf",
+  "items": [
+    {
+      "key": "jungteamBriefing",
+      "kind": "new"
+    },
+    {
+      "key": "todayBriefingWidget",
+      "kind": "new"
+    },
+    {
+      "key": "processWeekly",
+      "kind": "new"
+    },
+    {
+      "key": "symptomTargets",
+      "kind": "new"
+    },
+    {
+      "key": "loadAnalysisSummary",
+      "kind": "improved"
+    },
+    {
+      "key": "dnsSymptoms",
+      "kind": "improved"
+    },
+    {
+      "key": "bsodServiceName",
+      "kind": "improved"
+    },
+    {
+      "key": "serverUpgradeBackground",
+      "kind": "improved"
+    },
+    {
+      "key": "managerFixes",
+      "kind": "improved"
+    }
+  ],
+  "i18n": {
+    "ko": {
+      "excerpt": "회사 PC의 부하와 증상을 보고서로 만드는 「정팀장 브리핑」과, 요일 · 시간대별 부하를 확인하는 프로세스 「주간」 탭이 추가되었습니다. 여러 PC가 같은 서버에 연결하지 못했는지는 증상 목록의 「대상별 요약」에서 확인할 수 있습니다.",
+      "items": {
+        "jungteamBriefing": {
+          "title": "모니터링 › 분석 › 정팀장 브리핑에서 회사 PC의 부하와 증상을 보고서로 만들기",
+          "sub": "모니터링 › 분석",
+          "desc": "지난 며칠 동안 어떤 PC가 느렸고 어떤 문제가 있었는지 정팀장이 보고서로 만듭니다. 정해진 보고서에 없는 내용은 질문하면 답을 보고서로 작성합니다."
+        },
+        "todayBriefingWidget": {
+          "title": "대시보드에서 오늘의 부하와 증상을 평소와 비교하는 「오늘의 브리핑」 위젯 추가",
+          "sub": "대시보드",
+          "desc": "오늘 회사 PC에 평소와 다른 일이 있는지 대시보드에서 확인합니다. PC 1대의 부하 지수와 증상 건수를 평소 같은 요일과 비교해 표시합니다."
+        },
+        "processWeekly": {
+          "title": "모니터링 › 모니터링 › 프로세스의 「주간」 탭에서 요일 · 시간대별 부하 확인",
+          "sub": "모니터링 › 모니터링",
+          "desc": "어느 요일 몇 시에 PC가 가장 느린지 확인합니다. 끝난 최근 4주의 부하를 요일 × 시간대 칸으로 표시합니다."
+        },
+        "symptomTargets": {
+          "title": "증상 › 현황 › 증상 목록에서 TCP/IP · DNS 증상을 접속 대상별로 모은 「대상별 요약」 확인",
+          "sub": "증상 › 현황",
+          "desc": "여러 PC가 같은 서버에 연결하지 못했는지 확인합니다. 접속하려던 서버나 도메인마다 증상을 겪은 노드 수와 발생 횟수를 표시합니다."
+        },
+        "loadAnalysisSummary": {
+          "title": "모니터링 › 분석 › 부하 분석의 프로그램 상세 「요약」 탭에 과점유 이유 표시",
+          "sub": "모니터링 › 분석",
+          "desc": "프로그램을 누르면 「요약」 탭이 먼저 열립니다. 실행된 노드 1대를 기준으로 사용한 자원과 1시간 가운데 지연된 시간을 표시하고, 지연이 발생한 프로세스를 비율로 표시합니다. 화면과 PDF의 「대기」는 「지연」으로 바뀌었습니다."
+        },
+        "dnsSymptoms": {
+          "title": "DNS 증상이 네트워크가 끊긴 PC에서 너무 많이 기록되고, 잘못 입력한 서버 이름은 기록되지 않던 문제",
+          "sub": "증상 › 현황",
+          "desc": "PC의 네트워크가 끊겨 실패한 DNS 조회는 증상으로 기록하지 않습니다. 없는 이름을 조회하면 첫 실패부터 기록하며, 증상에서 조회한 이름을 확인할 수 있습니다. 같은 이름의 실패는 PC마다 4시간에 한 건만 기록합니다. 기준이 바뀌어 없는 이름에 대한 증상은 늘어날 수 있습니다. 각 PC의 에이전트가 1.6.242.1242 이상이어야 합니다."
+        },
+        "bsodServiceName": {
+          "title": "블루스크린을 일으킨 Windows 서비스의 이름이 표시되지 않던 문제",
+          "sub": "증상 › 현황",
+          "desc": "원인이 「svchost.exe(서비스 이름)」으로 표시됩니다. svchost.exe는 여러 Windows 서비스가 함께 사용하는 파일이어서, 기존에는 어느 서비스가 종료되었는지 알 수 없었습니다. 각 PC의 에이전트가 1.6.242.1242 이상이어야 합니다."
+        },
+        "serverUpgradeBackground": {
+          "title": "프로세스 기록이 많은 서버를 업데이트할 때 매니저를 몇 시간 동안 사용할 수 없던 문제",
+          "sub": "서버",
+          "desc": "가장 오래 걸리는 DB 변환을 서버가 다시 시작된 뒤 백그라운드로 진행합니다. 변환하는 동안에도 매니저에 로그인하고 PC의 자료를 받을 수 있습니다. 변환이 끝날 때까지 프로세스 조회가 느릴 수 있습니다. 1.6.242.1215를 이미 설치한 서버는 변환이 끝나 있어 해당하지 않습니다."
+        },
+        "managerFixes": {
+          "title": "매니저의 결함 수정",
+          "sub": "매니저",
+          "desc": "매니저에 있던 결함을 수정했습니다."
+        }
+      }
+    },
+    "en": {
+      "excerpt": "This release adds AI Assistant Briefing, which turns the load and symptoms of company PCs into reports, and the Weekly tab in Process, which shows load by day of the week and hour. Summary by target in the symptom list shows whether several PCs failed to connect to the same server.",
+      "items": {
+        "jungteamBriefing": {
+          "title": "Create reports on the load and symptoms of company PCs in Monitoring › Analysis › AI Assistant Briefing",
+          "sub": "Monitoring › Analysis",
+          "desc": "The AI assistant reports which PCs were slow and what problems occurred over the past few days. For anything not covered by the standard reports, ask a question and the answer is written as a report."
+        },
+        "todayBriefingWidget": {
+          "title": "New Today's Briefing widget on the dashboard compares today's load and symptoms with usual levels",
+          "sub": "Dashboard",
+          "desc": "Check on the dashboard whether anything unusual is happening on company PCs today. The load index per PC and the number of symptoms are compared with the usual values for the same day of the week."
+        },
+        "processWeekly": {
+          "title": "Check load by day of the week and hour on the Weekly tab of Monitoring › Monitoring › Process",
+          "sub": "Monitoring › Monitoring",
+          "desc": "See on which day and at what hour PCs are slowest. Load over the last four completed weeks is shown in a grid of days and hours."
+        },
+        "symptomTargets": {
+          "title": "See TCP/IP and DNS symptoms grouped by connection target with Summary by target in Symptoms › Status › Symptom list",
+          "sub": "Symptoms › Status",
+          "desc": "Check whether several PCs failed to connect to the same server. For each server or domain the PCs tried to reach, the number of affected nodes and the number of occurrences are shown."
+        },
+        "loadAnalysisSummary": {
+          "title": "Reasons for excessive load shown on the Summary tab of program details in Monitoring › Analysis › Load Analysis",
+          "sub": "Monitoring › Analysis",
+          "desc": "Clicking a program opens the Summary tab first. It shows the resources used and the delayed time per hour, based on one node running the program, and the share of the delay caused by each process. 「Wait」 has been changed to 「delay」 on the screen and in PDFs."
+        },
+        "dnsSymptoms": {
+          "title": "Too many DNS symptoms recorded on PCs with no network connection, while mistyped server names were not recorded",
+          "sub": "Symptoms › Status",
+          "desc": "DNS lookups that fail because the PC has no network connection are no longer recorded as symptoms. Looking up a name that does not exist is recorded from the first failure, and the name can be checked in the symptom. Failures for the same name are recorded only once every 4 hours per PC. Because the criteria changed, symptoms for nonexistent names may increase. The agent on each PC must be 1.6.242.1242 or later."
+        },
+        "bsodServiceName": {
+          "title": "Name of the Windows service that caused a blue screen was not shown",
+          "sub": "Symptoms › Status",
+          "desc": "The cause is now shown as 「svchost.exe(service name)」. Because svchost.exe is a file shared by many Windows services, it was not possible to tell which service had terminated. The agent on each PC must be 1.6.242.1242 or later."
+        },
+        "serverUpgradeBackground": {
+          "title": "Manager unavailable for hours while updating servers with many process records",
+          "sub": "Server",
+          "desc": "The longest database conversion now runs in the background after the server restarts. You can sign in to the manager and receive data from PCs during the conversion. Process queries may be slow until it finishes. This does not apply to servers that already have 1.6.242.1215 installed, because the conversion is already complete."
+        },
+        "managerFixes": {
+          "title": "Manager defects fixed",
+          "sub": "Manager",
+          "desc": "Defects in the manager have been fixed."
+        }
+      }
+    },
+    "ja": {
+      "excerpt": "会社の PC の負荷と症状をレポートにする「AI アシスタントのブリーフィング」と、曜日 · 時間帯別の負荷を確認するプロセスの「週間」タブを追加しました。複数の PC が同じサーバーに接続できなかったかどうかは、症状一覧の「対象別サマリー」で確認できます。",
+      "items": {
+        "jungteamBriefing": {
+          "title": "モニタリング › 分析 › AI アシスタントのブリーフィングで、会社の PC の負荷と症状をレポートとして作成",
+          "sub": "モニタリング › 分析",
+          "desc": "過去数日間にどの PC が遅く、どのような問題があったかを、AI アシスタントがレポートにします。決まったレポートにない内容は、質問すると回答をレポートとして作成します。"
+        },
+        "todayBriefingWidget": {
+          "title": "ダッシュボードに、今日の負荷と症状を普段と比較する「今日のブリーフィング」ウィジェットを追加",
+          "sub": "ダッシュボード",
+          "desc": "今日、会社の PC で普段と違うことが起きているかをダッシュボードで確認します。PC 1 台あたりの負荷指数と症状の件数を、普段の同じ曜日と比較して表示します。"
+        },
+        "processWeekly": {
+          "title": "モニタリング › モニタリング › プロセスの「週間」タブで曜日 · 時間帯別の負荷を確認",
+          "sub": "モニタリング › モニタリング",
+          "desc": "何曜日の何時に PC が最も遅いかを確認します。終了した直近 4 週間の負荷を、曜日 × 時間帯のマスで表示します。"
+        },
+        "symptomTargets": {
+          "title": "症状 › 現況 › 症状一覧で、TCP/IP · DNS の症状を接続先ごとにまとめた「対象別サマリー」を確認",
+          "sub": "症状 › 現況",
+          "desc": "複数の PC が同じサーバーに接続できなかったかどうかを確認します。接続しようとしたサーバーやドメインごとに、症状が発生したノード数と発生回数を表示します。"
+        },
+        "loadAnalysisSummary": {
+          "title": "モニタリング › 分析 › 負荷分析のプログラム詳細「サマリー」タブに過占有の理由を表示",
+          "sub": "モニタリング › 分析",
+          "desc": "プログラムを押すと「サマリー」タブが最初に開きます。実行されたノード 1 台を基準に、使用したリソースと 1 時間のうち遅延した時間を表示し、遅延が発生したプロセスを比率で表示します。画面と PDF の「待機」は「遅延」に変わりました。"
+        },
+        "dnsSymptoms": {
+          "title": "DNS の症状がネットワークの切れた PC で多く記録されすぎ、誤って入力したサーバー名は記録されなかった問題",
+          "sub": "症状 › 現況",
+          "desc": "PC のネットワークが切れて失敗した DNS の照会は、症状として記録しません。存在しない名前を照会すると最初の失敗から記録し、照会した名前を症状で確認できます。同じ名前の失敗は、PC ごとに 4 時間に 1 件だけ記録します。基準が変わったため、存在しない名前に関する症状は増えることがあります。各 PC のエージェントが 1.6.242.1242 以上である必要があります。"
+        },
+        "bsodServiceName": {
+          "title": "ブルースクリーンの原因となった Windows サービスの名前が表示されなかった問題",
+          "sub": "症状 › 現況",
+          "desc": "原因が「svchost.exe(サービス名)」と表示されます。svchost.exe は複数の Windows サービスが共有するファイルのため、これまではどのサービスが終了したのか分かりませんでした。各 PC のエージェントが 1.6.242.1242 以上である必要があります。"
+        },
+        "serverUpgradeBackground": {
+          "title": "プロセスの記録が多いサーバーをアップデートする際、マネージャーを数時間使用できなかった問題",
+          "sub": "サーバー",
+          "desc": "最も時間のかかる DB 変換を、サーバーの再起動後にバックグラウンドで行います。変換中もマネージャーにログインし、PC のデータを受信できます。変換が終わるまで、プロセスの照会が遅くなることがあります。1.6.242.1215 をすでにインストールしたサーバーは変換が完了しているため、該当しません。"
+        },
+        "managerFixes": {
+          "title": "マネージャーの不具合を修正",
+          "sub": "マネージャー",
+          "desc": "マネージャーにあった不具合を修正しました。"
+        }
+      }
+    },
+    "zh": {
+      "excerpt": "本次发布新增将公司 PC 的负载和症状制作成报告的「AI 助手简报」，以及按星期 · 时段查看负载的进程「每周」标签。多台 PC 是否无法连接同一服务器，可在症状列表的「按目标摘要」中查看。",
+      "items": {
+        "jungteamBriefing": {
+          "title": "在 监控 › 分析 › AI 助手简报 中将公司 PC 的负载和症状制作成报告",
+          "sub": "监控 › 分析",
+          "desc": "AI 助手会将过去几天哪些 PC 较慢、发生了哪些问题制作成报告。固定报告中没有的内容，可以提问，回答会以报告形式给出。"
+        },
+        "todayBriefingWidget": {
+          "title": "仪表板新增「今日简报」组件，将今天的负载和症状与平时比较",
+          "sub": "仪表板",
+          "desc": "在仪表板上查看今天公司 PC 是否有与平时不同的情况。将每台 PC 的负载指数和症状件数与平时同一星期几进行比较并显示。"
+        },
+        "processWeekly": {
+          "title": "在 监控 › 监控 › 进程 的「每周」标签中查看按星期 · 时段的负载",
+          "sub": "监控 › 监控",
+          "desc": "查看星期几的几点 PC 最慢。以星期 × 时段的格子显示已结束的最近 4 周的负载。"
+        },
+        "symptomTargets": {
+          "title": "在 症状 › 现况 › 症状列表 中通过「按目标摘要」查看按连接目标汇总的 TCP/IP · DNS 症状",
+          "sub": "症状 › 现况",
+          "desc": "查看多台 PC 是否无法连接同一服务器。按尝试连接的服务器或域名，显示出现症状的节点数和发生次数。"
+        },
+        "loadAnalysisSummary": {
+          "title": "监控 › 分析 › 负载分析 的程序详情「摘要」标签中显示过度占用的原因",
+          "sub": "监控 › 分析",
+          "desc": "点击程序后会先打开「摘要」标签。以运行该程序的 1 台节点为基准，显示使用的资源和 1 小时中的延迟时间，并按比例显示发生延迟的进程。页面和 PDF 中的「等待」已改为「延迟」。"
+        },
+        "dnsSymptoms": {
+          "title": "网络断开的 PC 上 DNS 症状记录过多，而输错的服务器名称未被记录的问题",
+          "sub": "症状 › 现况",
+          "desc": "因 PC 网络断开而失败的 DNS 查询不再记录为症状。查询不存在的名称时，从第一次失败开始记录，并可在症状中查看所查询的名称。同一名称的失败，每台 PC 每 4 小时只记录一件。由于标准改变，与不存在的名称相关的症状可能会增加。各 PC 的代理须为 1.6.242.1242 或更高版本。"
+        },
+        "bsodServiceName": {
+          "title": "未显示导致蓝屏的 Windows 服务名称的问题",
+          "sub": "症状 › 现况",
+          "desc": "原因会显示为「svchost.exe(服务名称)」。svchost.exe 是多个 Windows 服务共用的文件，此前无法得知是哪个服务终止了。各 PC 的代理须为 1.6.242.1242 或更高版本。"
+        },
+        "serverUpgradeBackground": {
+          "title": "更新进程记录较多的服务器时数小时无法使用管理端的问题",
+          "sub": "服务器",
+          "desc": "耗时最长的数据库转换改为在服务器重新启动后于后台进行。转换期间也可以登录管理端并接收 PC 的数据。转换完成前，进程查询可能较慢。已安装 1.6.242.1215 的服务器已完成转换，不受影响。"
+        },
+        "managerFixes": {
+          "title": "修复管理端的缺陷",
+          "sub": "管理端",
+          "desc": "修复了管理端中存在的缺陷。"
+        }
+      }
+    },
+    "zh-Hant": {
+      "excerpt": "本次發布新增將公司 PC 的負載與症狀製作成報告的「AI 助理簡報」，以及依星期 · 時段查看負載的處理程序「每週」分頁。多台 PC 是否無法連線至同一伺服器，可在症狀清單的「依目標摘要」中查看。",
+      "items": {
+        "jungteamBriefing": {
+          "title": "在 監控 › 分析 › AI 助理簡報 中將公司 PC 的負載與症狀製作成報告",
+          "sub": "監控 › 分析",
+          "desc": "AI 助理會將過去幾天哪些 PC 較慢、發生了哪些問題製作成報告。固定報告中沒有的內容，可以提問，回答會以報告形式提供。"
+        },
+        "todayBriefingWidget": {
+          "title": "儀表板新增「今日簡報」元件，將今天的負載與症狀和平時比較",
+          "sub": "儀表板",
+          "desc": "在儀表板上查看今天公司 PC 是否有與平時不同的情況。將每台 PC 的負載指數與症狀件數和平時同一星期幾進行比較並顯示。"
+        },
+        "processWeekly": {
+          "title": "在 監控 › 監控 › 處理程序 的「每週」分頁中查看依星期 · 時段的負載",
+          "sub": "監控 › 監控",
+          "desc": "查看星期幾的幾點 PC 最慢。以星期 × 時段的格子顯示已結束的最近 4 週的負載。"
+        },
+        "symptomTargets": {
+          "title": "在 症狀 › 現況 › 症狀清單 中以「依目標摘要」查看依連線目標彙整的 TCP/IP · DNS 症狀",
+          "sub": "症狀 › 現況",
+          "desc": "查看多台 PC 是否無法連線至同一伺服器。依嘗試連線的伺服器或網域，顯示出現症狀的節點數與發生次數。"
+        },
+        "loadAnalysisSummary": {
+          "title": "監控 › 分析 › 負載分析 的程式詳情「摘要」分頁中顯示過度占用的原因",
+          "sub": "監控 › 分析",
+          "desc": "按下程式後會先開啟「摘要」分頁。以執行該程式的 1 台節點為基準，顯示使用的資源與 1 小時中的延遲時間，並依比例顯示發生延遲的處理程序。畫面與 PDF 中的「等待」已改為「延遲」。"
+        },
+        "dnsSymptoms": {
+          "title": "網路中斷的 PC 上 DNS 症狀記錄過多，而輸入錯誤的伺服器名稱未被記錄的問題",
+          "sub": "症狀 › 現況",
+          "desc": "因 PC 網路中斷而失敗的 DNS 查詢不再記錄為症狀。查詢不存在的名稱時，從第一次失敗開始記錄，並可在症狀中查看所查詢的名稱。同一名稱的失敗，每台 PC 每 4 小時只記錄一件。由於標準改變，與不存在的名稱相關的症狀可能會增加。各 PC 的代理程式須為 1.6.242.1242 或更新版本。"
+        },
+        "bsodServiceName": {
+          "title": "未顯示導致藍屏的 Windows 服務名稱的問題",
+          "sub": "症狀 › 現況",
+          "desc": "原因會顯示為「svchost.exe(服務名稱)」。svchost.exe 是多個 Windows 服務共用的檔案，先前無法得知是哪個服務終止了。各 PC 的代理程式須為 1.6.242.1242 或更新版本。"
+        },
+        "serverUpgradeBackground": {
+          "title": "更新處理程序記錄較多的伺服器時數小時無法使用管理端的問題",
+          "sub": "伺服器",
+          "desc": "耗時最長的資料庫轉換改為在伺服器重新啟動後於背景進行。轉換期間也可以登入管理端並接收 PC 的資料。轉換完成前，處理程序查詢可能較慢。已安裝 1.6.242.1215 的伺服器已完成轉換，不受影響。"
+        },
+        "managerFixes": {
+          "title": "修正管理端的缺陷",
+          "sub": "管理端",
+          "desc": "修正了管理端中存在的缺陷。"
+        }
+      }
+    }
+  }
+}
